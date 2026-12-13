@@ -34,7 +34,11 @@ export const docsConfig = createDocsConfig({
 			title: "Start here",
 			items: [
 				{ label: "Welcome", href: "/" },
-				{ label: "Applio ecosystem", href: ecosystem.links.ecosystem, external: true },
+				{
+					label: "Applio ecosystem",
+					href: ecosystem.links.ecosystem,
+					external: true,
+				},
 				{ label: "Installation", href: "/getting-started/installation/" },
 				{ label: "Meet Desktop", href: "/getting-started/desktop/" },
 			],
@@ -50,9 +54,15 @@ export const docsConfig = createDocsConfig({
 		{
 			title: "Models & training",
 			items: [
-				{ label: "Add a voice model", href: "/getting-started/installing-inference-models/" },
+				{
+					label: "Add a voice model",
+					href: "/getting-started/installing-inference-models/",
+				},
 				{ label: "Embedders", href: "/getting-started/embedder/" },
-				{ label: "Training pretrainings", href: "/getting-started/pretrained/" },
+				{
+					label: "Training pretrainings",
+					href: "/getting-started/pretrained/",
+				},
 				{ label: "Prepare a dataset", href: "/guides/how-create-datasets/" },
 				{ label: "Train a model", href: "/getting-started/training/" },
 				{ label: "Voice Blender", href: "/getting-started/voice-blender/" },
@@ -63,7 +73,10 @@ export const docsConfig = createDocsConfig({
 			title: "Audio tools & extensions",
 			items: [
 				{ label: "Separate audio", href: "/guides/uvr/" },
-				{ label: "Analyze audio & pitch", href: "/getting-started/audio-analyzer/" },
+				{
+					label: "Analyze audio & pitch",
+					href: "/getting-started/audio-analyzer/",
+				},
 				{ label: "KaraFan", href: "/guides/karafan/" },
 				{ label: "Gradio plugins", href: "/getting-started/plugins/" },
 			],
@@ -79,7 +92,10 @@ export const docsConfig = createDocsConfig({
 		{
 			title: "Reference",
 			items: [
-				{ label: "How voice conversion works", href: "/reference/architecture/" },
+				{
+					label: "How voice conversion works",
+					href: "/reference/architecture/",
+				},
 				{ label: "Command-line interface", href: "/reference/cli/" },
 				{ label: "Glossary", href: "/reference/glossary/" },
 				{ label: "Terms of Use", href: "/tos/" },
@@ -103,6 +119,23 @@ export const docsConfig = createDocsConfig({
 		structuredData: true,
 	},
 	readableDocs: true,
+	ai: {
+		runtime: "browser",
+		browserModel: "auto",
+		contextSearchEndpoint: "/search.json",
+		position: "bottom-right",
+		mode: "popover",
+		buttonLabel: "Ask AI",
+		title: "Applio Docs AI",
+		welcomeMessage:
+			"Ask anything about Applio Desktop, voice conversion, dataset preparation, model training, or CLI flags. Runs 100% locally on your device.",
+		suggestedQuestions: [
+			"How do I install Applio and add a voice model?",
+			"How should I prepare a dataset and train a voice model?",
+			"How do I use Realtime voice conversion or TTS?",
+			"What CLI flags are available for inference and training?",
+		],
+	},
 	editUrlBase: `${ecosystem.projects.docs.repository}/edit/main/apps/applio-docs/src/content/docs`,
 	defaultFileExtension: ".mdx",
 	tocCallout: {

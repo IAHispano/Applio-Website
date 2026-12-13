@@ -12,7 +12,7 @@
 	},
 	"dependencies": {
 		"@astrojs/mdx": "^4",
-		"@blaisewf/astro-docs": "^0.2.0",
+		"@blaisewf/astro-docs": "^0.2.1",
 		"@fontsource-variable/syne": "^5.1.1",
 		"astro": "^5.6.1",
 		"sharp": "^0.34.2"

@@ -11,16 +11,16 @@
 	display: block;
 	padding: 22px;
 	margin: 26px 0;
-	border: 1px solid var(--ad-border);
-	border-radius: var(--ad-radius);
-	background: var(--ad-surface);
+	border: 1px solid var(--adocs-border);
+	border-radius: var(--adocs-radius);
+	background: var(--adocs-surface);
 }
 .prose .pitch-example h3 {
 	margin: 0;
 	font-size: 17px;
 }
 .pitch-example p {
-	color: var(--ad-text-muted);
+	color: var(--adocs-text-muted);
 	font-size: 12px;
 	line-height: 1.8;
 }
@@ -33,18 +33,18 @@
 	margin-top: 22px;
 }
 .pitch-example output {
-	font: 11px var(--ad-font-mono);
+	font: 11px var(--adocs-font-mono);
 }
 .pitch-example input {
 	width: 100%;
-	accent-color: var(--ad-accent);
+	accent-color: var(--adocs-accent);
 	cursor: pointer;
 }
 .pitch-scale {
 	display: flex;
 	justify-content: space-between;
-	font: 10px var(--ad-font-mono);
-	color: var(--ad-text-muted);
+	font: 10px var(--adocs-font-mono);
+	color: var(--adocs-text-muted);
 }
 .pitch-readings {
 	display: grid;
@@ -55,14 +55,14 @@
 .pitch-readings small {
 	display: block;
 	font-size: 11px;
-	color: var(--ad-text-muted);
+	color: var(--adocs-text-muted);
 }
 .pitch-readings strong {
-	font: 20px var(--ad-font-mono);
+	font: 20px var(--adocs-font-mono);
 }
 .pitch-bar {
 	height: 5px;
-	background: var(--ad-accent-soft);
+	background: var(--adocs-accent-soft);
 	margin-top: 12px;
 	border-radius: 3px;
 	overflow: hidden;
@@ -70,7 +70,7 @@
 .pitch-bar span {
 	display: block;
 	height: 100%;
-	background: var(--ad-accent);
+	background: var(--adocs-accent);
 }
 .pitch-presets {
 	display: flex;
@@ -80,11 +80,11 @@
 .pitch-presets button {
 	padding: 8px 10px;
 	min-height: 40px;
-	font: 11px var(--ad-font-sans);
-	color: var(--ad-text);
-	border: 1px solid var(--ad-border-strong);
+	font: 11px var(--adocs-font-sans);
+	color: var(--adocs-text);
+	border: 1px solid var(--adocs-border-strong);
 	border-radius: 7px;
-	background: var(--ad-surface-elevated);
+	background: var(--adocs-surface-elevated);
 	cursor: pointer;
 }
 .pitch-example .pitch-note {

@@ -56,8 +56,8 @@ importers:
         specifier: ^4
         version: 4.3.14(astro@5.12.7(@types/node@22.8.1)(jiti@1.21.7)(rollup@4.46.2)(typescript@5.7.2)(yaml@2.9.1))
       '@blaisewf/astro-docs':
-        specifier: ^0.2.0
-        version: 0.2.0(astro@5.12.7(@types/node@22.8.1)(jiti@1.21.7)(rollup@4.46.2)(typescript@5.7.2)(yaml@2.9.1))(hast-util-from-html@2.0.3)(hast-util-to-mdast@10.1.2)(mdast-util-gfm-table@2.0.0)(mdast-util-to-markdown@2.1.2)
+        specifier: ^0.2.1
+        version: 0.2.1(astro@5.12.7(@types/node@22.8.1)(jiti@1.21.7)(rollup@4.46.2)(typescript@5.7.2)(yaml@2.9.1))(hast-util-from-html@2.0.3)(hast-util-to-mdast@10.1.2)(mdast-util-gfm-table@2.0.0)(mdast-util-to-markdown@2.1.2)
       '@fontsource-variable/syne':
         specifier: ^5.1.1
         version: 5.1.1
@@ -266,8 +266,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@blaisewf/astro-docs@0.2.0':
-    resolution: {integrity: sha512-yd90vjB90TOpnXuFuCCFjin/KtJyzzwbBJyNUltc6Jwll+lzygHo9jWhAXKI8/Y4Duz05MUxGBuiJrYyilzhaw==}
+  '@blaisewf/astro-docs@0.2.1':
+    resolution: {integrity: sha512-ah9eZISWkCaYB1c/MZb82TdoiXOmlHj4EsC0fIUFxMRGPP+4KFWt8M0BXrlSRyqbCMeus6lw6CPPkvORIY3qUQ==}
     peerDependencies:
       astro: ^5.0.0
       hast-util-from-html: ^2.0.0
@@ -4403,7 +4403,7 @@ snapshots:
   '@biomejs/cli-win32-x64@1.9.4':
     optional: true
 
-  '@blaisewf/astro-docs@0.2.0(astro@5.12.7(@types/node@22.8.1)(jiti@1.21.7)(rollup@4.46.2)(typescript@5.7.2)(yaml@2.9.1))(hast-util-from-html@2.0.3)(hast-util-to-mdast@10.1.2)(mdast-util-gfm-table@2.0.0)(mdast-util-to-markdown@2.1.2)':
+  '@blaisewf/astro-docs@0.2.1(astro@5.12.7(@types/node@22.8.1)(jiti@1.21.7)(rollup@4.46.2)(typescript@5.7.2)(yaml@2.9.1))(hast-util-from-html@2.0.3)(hast-util-to-mdast@10.1.2)(mdast-util-gfm-table@2.0.0)(mdast-util-to-markdown@2.1.2)':
     dependencies:
       astro: 5.12.7(@types/node@22.8.1)(jiti@1.21.7)(rollup@4.46.2)(typescript@5.7.2)(yaml@2.9.1)
     optionalDependencies:

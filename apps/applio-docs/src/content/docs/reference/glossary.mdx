@@ -53,17 +53,16 @@ sidebar:
 | **RMS** | A measure of average signal level |
 | **Pitch** | Perceived frequency; the main conversion control shifts F0 in semitones |
 | **Autotune** | Adjusts extracted F0 toward note frequencies before synthesis |
+| **Proposed pitch** | Shifts pitch toward a configured target frequency |
+| **Audio cleanup** | Optional local denoising (Off, Light cleanup (FFmpeg), or Speech enhancement (DeepFilterNet3)) applied to the input before conversion, or to the output stage in TTS |
 | **Formant** | Resonance contributing to vowel and voice character |
-| **Quefrency / Timbre controls** | Parameters used by the formant-shifting operation |
+| **Formant shifting** | Optional vocal-resonance adjustment using Quefrency and Timbre controls |
 | **Protect** | Retains more original features in unvoiced regions; 0.5 disables current file-path protection |
 | **Volume envelope** | Loudness variation over time |
-| **Split Audio** | Processes a long file in segments and combines the result |
 | **TTS** | Text-to-speech; Applio uses Edge TTS with optional subsequent conversion |
 | **WAV / FLAC** | Formats commonly used to retain lossless audio |
 | **MP3 / OGG / M4A** | Supported export choices; encoding and playback support depend on the format/runtime |
-| **Gain / limiter / compressor** | Level and dynamic-range controls |
-| **Reverb / delay / chorus** | Time-based effects |
-| **Distortion / clipping / bitcrush** | Effects that alter the waveform or its resolution |
+| **Voice Focus** | Optional local microphone noise cleanup in Desktop realtime |
 
 ## Realtime and Desktop
 

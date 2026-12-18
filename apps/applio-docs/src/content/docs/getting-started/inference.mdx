@@ -36,7 +36,7 @@ If your model is not listed yet, finish [adding a model](/getting-started/instal
 2. Open **Convert Audio** and choose single-file conversion.
 3. Select the model and its matching index, if available. Match the model's training embedder.
 4. Upload a voice recording or choose an available input.
-5. Set pitch to **0**, leave **Audio cleanup** off, and select WAV or FLAC for a lossless test output. Check restored settings: Desktop remembers conversion settings per model.
+5. Set pitch to **0** and select WAV or FLAC for a lossless test output. Check restored settings: Desktop remembers conversion settings per model.
 6. Start conversion once and follow the job status. If it is queued, wait or check which other job is using the engine.
 7. When the result is available, play the converted audio and compare the same phrase with your original. Download the result you want to keep.
 
@@ -53,7 +53,7 @@ Desktop saves conversion settings per selected model. Check them when switching 
 
 1. Open **Convert Audio** (called **Inference** in older Gradio releases) and refresh the model list if needed.
 2. Select the model and matching index, and upload your recording.
-3. Match the embedder in the advanced controls. Keep pitch at **0** and **Audio cleanup** off for this first test.
+3. Match the embedder in the advanced controls. Keep pitch at **0** for this first test.
 4. Select WAV or FLAC and start conversion once. Keep the Gradio launch process running and read its terminal output if the job fails.
 5. When the output appears, play it and compare it with the original recording. Download the result before moving on.
 
@@ -66,7 +66,7 @@ Desktop saves conversion settings per selected model. Check them when switching 
 
 A successful first pass produces playable audio containing the original words and timing with the selected model's voice characteristics. It does not need to be your final sound yet.
 
-- **No result or a failed job:** read the job error first. Verify setup, model compatibility, and the selected input before tuning pitch, cleanup, or other advanced settings.
+- **No result or a failed job:** read the job error first. Verify setup, model compatibility, and the selected input before tuning pitch or other advanced settings.
 - **Playable result with artifacts:** use [Improve a poor result](#improve-a-poor-result). Change one setting, then convert the same short clip again.
 - **A result you like:** save it and note the model, embedder, pitch, and retrieval settings. Use those as your baseline.
 
@@ -99,7 +99,7 @@ For CLI automation, see [batch inference](/reference/cli/#batch-conversion). For
 | **Pitch extraction algorithm** | Estimates F0. Use the available choices in your release; current Desktop offers RMVPE, FCPE, CREPE, and Swift. |
 | **Embedder Model** | Extracts content features. Use the same embedder used in training. |
 
-Adjust one setting at a time and compare the same short clip. A higher retrieval ratio or stronger cleanup is not automatically better.
+Adjust one setting at a time and compare the same short clip. A higher retrieval ratio or more aggressive processing is not automatically better.
 
 ### Processing options
 
@@ -117,8 +117,8 @@ Adjust one setting at a time and compare the same short clip. A higher retrieval
 | Robotic or unstable pitch | Verify embedder and speaker ID, check input quality, compare available F0 methods |
 | Target voice sounds weak | Verify the matching index and try a moderate retrieval ratio |
 | Harsh consonants or breaths | Try protection below 0.5 and compare |
-| Distortion | Check input clipping and gain; set Audio cleanup off or lower its strength |
-| Very slow conversion | Read hardware diagnostics, stop competing GPU work, and compare a short clip with Audio cleanup off |
+| Distortion | Check input clipping and gain; disable optional processing |
+| Very slow conversion | Read hardware diagnostics, stop competing GPU work, and compare a short clip without optional processing |
 | Long file runs out of memory | Convert shorter recordings |
 
 <Aside type="tip">

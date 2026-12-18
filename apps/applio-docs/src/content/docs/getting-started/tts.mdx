@@ -68,7 +68,7 @@ If **Convert Speech** is unavailable, check its explanation: a model must be sel
 Listen to the whole short sentence. Confirm that the words and pronunciation are correct before changing the target voice settings.
 
 - **Words or pronunciation are wrong:** correct the text or TTS voice selection. Voice conversion does not rewrite the sentence.
-- **Pronunciation is correct but the voice has artifacts:** keep the sentence fixed and compare the model's pitch/retrieval settings with **Audio cleanup** off.
+- **Pronunciation is correct but the voice has artifacts:** keep the sentence fixed and compare the model's pitch/retrieval settings with optional processing off.
 - **The job fails:** determine whether the log reports speech synthesis or model conversion, then use the checks below.
 
 Download the returned result you want to keep. Save the source TTS audio separately only where your interface makes it available; not every interface exposes both stages as separate downloadable outputs.
@@ -79,7 +79,7 @@ Download the returned result you want to keep. Save the source TTS audio separat
 
 1. Get one short sentence working with the intended language, source TTS voice, and conversion model.
 2. Test a paragraph containing any names, abbreviations, or unusual punctuation in the script.
-3. Adjust the wording and TTS speed for pronunciation and pacing before tuning Audio cleanup or other conversion settings.
+3. Adjust the wording and TTS speed for pronunciation and pacing before tuning conversion settings.
 4. Submit the longer text or `.txt` file. For a difficult script, work in manageable sections so a failed request does not require repeating every take.
 5. Listen to the saved audio for missing phrases, pacing changes, and conversion artifacts before sharing it.
 
@@ -96,6 +96,6 @@ A custom RVC model does not add a new Edge TTS voice. Choose a source TTS voice,
 - **Synthesis fails:** check connectivity, the selected voice, and the log; try a shorter text.
 - **Wrong pronunciation:** match the TTS voice's language and simplify unusual punctuation or abbreviations.
 - **Conversion fails after synthesis:** check the RVC model, index, embedder, and engine setup.
-- **Unnatural output:** listen to the source speech first if it is available, then compare pitch and retrieval settings with **Audio cleanup** off.
+- **Unnatural output:** listen to the source speech first if it is available, then compare pitch and retrieval settings without optional processing.
 
 For automation and the differences between standalone and App CLI requirements, see [CLI TTS](/reference/cli/#text-to-speech).

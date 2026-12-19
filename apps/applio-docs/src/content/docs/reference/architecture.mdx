@@ -12,15 +12,15 @@ Applio uses **retrieval-based voice conversion (RVC)**. A recording supplies the
 ## File-conversion pipeline
 
 <Workflow title="From a recording to a new voice" steps={[
-  { title: 'Analyze', description: 'Load mono audio at 16 kHz and extract content features and pitch.' },
+  { title: 'Analyze', description: 'Load mono audio at 16 kHz, optionally apply input cleanup or formant shifting, and extract content features and pitch.' },
   { title: 'Retrieve', description: 'Optionally blend matching index features into the representation.' },
   { title: 'Synthesize', description: 'Generate audio with the selected speaker model.' },
-  { title: 'Export', description: 'Apply optional cleanup or effects and save at the output rate.' },
+  { title: 'Export', description: 'Save at the output rate and chosen export format.' },
 ]} />
 
 ### Audio and content features
 
-The file path loads audio at **16 kHz** for analysis. The embedder extracts frame-level content features; this is separate from the model's synthesis rate, which can be 32, 40, 44.1, or 48 kHz depending on architecture and support.
+The file path loads audio at **16 kHz** for analysis. The embedder extracts frame-level content features; this is separate from the model's synthesis rate, which can be 24, 32, 40, 44.1, or 48 kHz depending on architecture and support.
 
 An embedder is not the speaker voice model. Feature dimensions and representation must match what the generator was trained to accept. Use the training embedder during inference.
 
@@ -68,11 +68,11 @@ The generator receives content features, speaker ID, and pitch information where
 
 For pitch-guided conversion, unvoiced protection blends original features into unvoiced sections. In the current file engine, this branch runs below a protection value of 0.5; lower values retain more original unvoiced features.
 
-The output is synthesized at the model/output rate. Long-file segments can be combined, then noise reduction and optional effects applied before export. Formant processing belongs to the input-loading path; it is not simply another output effect.
+The output is synthesized at the model/output rate. Audio cleanup can clean the input before conversion (TTS applies it to the output stage instead), and formant processing belongs to the input-loading path.
 
 ## Training pipeline
 
-1. **Preprocess:** slice, resample, and optionally filter, normalize, or reduce noise.
+1. **Preprocess:** slice, resample, and optionally apply a high-pass noise filter or normalize.
 2. **Extract:** compute pitch and content features for the recordings.
 3. **Train:** optimize generator and discriminator networks.
 4. **Export:** save a compact generator model for inference.

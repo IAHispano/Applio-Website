@@ -71,7 +71,7 @@ A scan is a starting point for listening. Reducing peaks cannot recover audio al
 | Setting | How to choose |
 | --- | --- |
 | **Model Name** | A distinct experiment name. Reusing a name can reuse existing training artifacts. |
-| **Sampling Rate** | Match the architecture and G/D pretrainings. Desktop exposes 32, 40, 44.1, and 48 kHz where supported; not every combination supports all four. |
+| **Sampling Rate** | Match the architecture, vocoder, and G/D pretrainings. HiFi-GAN offers 32, 40, and 48 kHz; RefineGAN offers 24 or 32 kHz. |
 | **Vocoder** | HiFi-GAN, MRF HiFi-GAN, or RefineGAN as offered by your interface. Applio-specific architectures may not load in other RVC clients. |
 | **Embedder** | Record the exact choice and custom path. Use it again during inference. |
 | **Pretrained G/D** | Use a compatible pair matching the architecture, sample rate, and pitch configuration. |
@@ -178,7 +178,7 @@ Keep `G_*.pth` and `D_*.pth` training checkpoints if you want to resume. A small
 
 1. Open **Convert Audio** and select the inference `.pth` exported from this experiment, not a `G_` or `D_` training checkpoint.
 2. Match the training embedder and choose the correct speaker ID if the model contains multiple speakers.
-3. Use the held-out recording, keep pitch and optional effects consistent between comparisons, and run a short conversion.
+3. Use the held-out recording, keep pitch and conversion settings consistent between comparisons, and run a short conversion.
 4. Listen for intelligibility, stable pitch, the intended timbre, and artifacts. Keep the output with a note of which checkpoint or export produced it.
 5. Compare another saved export on the same clip before choosing more epochs. Prefer the model that sounds better on the test material, rather than assuming the latest is best.
 

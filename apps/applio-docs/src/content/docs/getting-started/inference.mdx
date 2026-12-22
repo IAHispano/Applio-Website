@@ -99,16 +99,16 @@ For CLI automation, see [batch inference](/reference/cli/#batch-conversion). For
 | **Pitch extraction algorithm** | Estimates F0. Use the available choices in your release; current Desktop offers RMVPE, FCPE, CREPE, and Swift. |
 | **Embedder Model** | Extracts content features. Use the same embedder used in training. |
 
-Adjust one setting at a time and compare the same short clip. A higher retrieval ratio or more aggressive processing is not automatically better.
+Adjust one setting at a time and compare the same short clip. A higher retrieval ratio is not automatically better.
 
 ### Processing options
 
-- **Audio cleanup:** optional local denoising. In conversion it cleans the input before synthesis; in Text to Speech it cleans the output stage instead. `Off` disables it. **Light cleanup (FFmpeg)** runs a local FFmpeg filter. **Speech enhancement (DeepFilterNet3)** runs locally on CPU, downloads its runtime and model on first use, and may suppress music or sustained singing. **Noise reduction limit** ranges from 1 to 30 dB (default 12); higher values remove more noise and can change the voice.
-- **Autotune:** adjusts extracted pitch toward note frequencies before synthesis. **Autotune Strength** controls how strongly it snaps.
-- **Proposed Pitch:** adjusts input pitch toward a configured target. The threshold is typically 155 Hz for male and 255 Hz for female voice models. Avoid combining it with a large manual pitch shift without checking the result.
-- **Formant Shifting:** changes vocal resonance by warping the spectral envelope. Quefrency selects the envelope range; Timbre scales the warp. Both default to 1, and timbre 1 is neutral. Compare input and output carefully before keeping large changes.
+- **Audio cleanup:** optional local denoising of the input before conversion (the output stage in TTS). Off disables it; Light cleanup (FFmpeg) uses a local FFmpeg filter, and Speech enhancement (DeepFilterNet3) runs locally on CPU, downloads its runtime and model on first use, and may suppress music or sustained singing. Noise reduction limit ranges from 1 to 30 dB (default 12).
+- **Autotune:** adjusts the extracted pitch toward note frequencies before synthesis; strength controls the amount.
+- **Proposed Pitch:** calculates an additional shift toward the configured pitch target. Avoid combining it with a large manual shift without checking the result.
+- **Formant Shifting:** changes vocal resonance in the input-processing path. Timbre 1 is neutral; start near the defaults and compare carefully.
 - **Export Format:** WAV and FLAC are lossless; MP3, OGG, and M4A use compression. Exporting at a higher rate does not restore missing input detail.
-- **Inference engine / ONNX precision (Desktop):** PyTorch is the default. ONNX is experimental and reuses the exported HiFi-GAN NSF decoder; other stages stay in PyTorch. ONNX precision offers Auto, FP32, and FP16, with Auto using FP16 on NVIDIA CUDA and FP32 elsewhere. Leave these on their defaults first, and read diagnostics if another engine fails.
+- **Inference engine / ONNX precision (Desktop):** PyTorch is the default. ONNX is experimental and reuses the exported HiFi-GAN NSF decoder; other stages stay in PyTorch. ONNX precision offers Auto, FP32, and FP16, with Auto using FP16 on NVIDIA CUDA and FP32 elsewhere. Use the default Torch path first; read diagnostics if another engine fails.
 
 ## Improve a poor result
 
@@ -117,8 +117,8 @@ Adjust one setting at a time and compare the same short clip. A higher retrieval
 | Robotic or unstable pitch | Verify embedder and speaker ID, check input quality, compare available F0 methods |
 | Target voice sounds weak | Verify the matching index and try a moderate retrieval ratio |
 | Harsh consonants or breaths | Try protection below 0.5 and compare |
-| Distortion | Check input clipping and gain; disable optional processing |
-| Very slow conversion | Read hardware diagnostics, stop competing GPU work, and compare a short clip without optional processing |
+| Distortion | Check input clipping and gain |
+| Very slow conversion | Read hardware diagnostics, stop competing GPU work, and compare a short clip |
 | Long file runs out of memory | Convert shorter recordings |
 
 <Aside type="tip">

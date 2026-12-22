@@ -20,7 +20,7 @@ Applio uses **retrieval-based voice conversion (RVC)**. A recording supplies the
 
 ### Audio and content features
 
-The file path loads audio at **16 kHz** for analysis. The embedder extracts frame-level content features; this is separate from the model's synthesis rate, which can be 24, 32, 40, 44.1, or 48 kHz depending on architecture and support.
+The file path loads audio at **16 kHz** for analysis. The embedder extracts frame-level content features; this is separate from the model's synthesis rate, which can be 32, 40, 44.1, or 48 kHz depending on architecture and support.
 
 An embedder is not the speaker voice model. Feature dimensions and representation must match what the generator was trained to accept. Use the training embedder during inference.
 

@@ -114,13 +114,13 @@ If Applio monitoring sounds correct but the destination recording does not, trou
 
 1. Keep the model, test phrase, and device route fixed. Use automatic chunk sizing as a starting point where available.
 2. Speak for several seconds and watch the latency/diagnostic readings. Judge stable audio, not just the smallest displayed number.
-3. If audio drops out or delay grows, increase chunk size first and test again. Reduce extra context or optional processing if needed.
+3. If audio drops out or delay grows, increase chunk size first and test again. Reduce extra context if needed.
 4. Once playback is stable, try a smaller chunk size only if you need less delay. Return to the last stable setting if interruptions come back.
 5. Repeat the destination microphone test after changing the route or important audio settings.
 
 </Steps>
 
-Test with normal speech for several seconds after a change. Reduce optional processing and extra context before pushing chunk size lower. The diagnostic and calibration controls in Desktop can help identify unstable buffering.
+Test with normal speech for several seconds after a change. Reduce extra context before pushing chunk size lower. The diagnostic and calibration controls in Desktop can help identify unstable buffering.
 
 The pitch, embedder, retrieval ratio, and protection controls follow the [conversion guide](/getting-started/inference/#understand-the-main-settings). Precision options depend on hardware and decoder support.
 
@@ -139,7 +139,7 @@ Start streaming before starting a recording. In Desktop, set the recording path 
 - **No devices:** check microphone permissions and refresh devices.
 - **No output:** check the selected playback device, receiving application, monitor controls, and VAD threshold.
 - **Feedback:** use headphones and remove any route feeding output back into the input.
-- **Dropouts or growing delay:** increase chunk size, reduce extra context or optional processing, and stop other GPU workloads.
+- **Dropouts or growing delay:** increase chunk size, reduce extra context, and stop other GPU workloads.
 - **Engine disconnect:** inspect realtime logs and setup diagnostics, then restart the session.
 
 See [troubleshooting](/getting-started/report-error/) for reporting a reproducible failure.

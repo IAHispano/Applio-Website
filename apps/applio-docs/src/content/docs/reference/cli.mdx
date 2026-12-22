@@ -78,13 +78,11 @@ Default values can differ between the standalone CLI, App adapter, and interface
 
 Use `--formant-shifting` with `--formant-qfrency` and `--formant-timbre` on `infer` and `batch-infer`. `--cleanup-mode` cleans the input before conversion; in `tts` it cleans the output stage instead. `light` requires FFmpeg, while `speech` downloads its local runtime and model on first use and may suppress music or sustained singing. `--cleanup-strength` sets the reduction limit in dB.
 
-<Command shell="bash" command={"python core.py infer --input-path \"input.wav\" --output-path \"converted.wav\" --pth-path \"logs/MyVoice/MyVoice.pth\" --index-path \"logs/MyVoice/MyVoice.index\" --formant-shifting --formant-qfrency 1 --formant-timbre 1 --cleanup-mode off"} />
-
 ## Batch conversion
 
 <Command shell="bash" command={"python core.py batch-infer --input-folder \"input\" --output-folder \"output\" --pth-path \"logs/MyVoice/MyVoice.pth\" --index-path \"logs/MyVoice/MyVoice.index\""} />
 
-Batch conversion shares the main inference controls, including cleanup and formant options. Check logs for skipped or failed files.
+Batch conversion shares the main inference controls. Check logs for skipped or failed files.
 
 ## Text to speech
 
@@ -92,7 +90,7 @@ The standalone CLI requires both text-source arguments, so this example supplies
 
 <Command shell="bash" command={"python core.py tts --tts-file \"\" --tts-text \"Hello from Applio.\" --tts-voice \"en-US-JennyNeural\" --output-tts-path \"speech.wav\" --output-rvc-path \"converted.wav\" --pth-path \"logs/MyVoice/MyVoice.pth\" --index-path \"logs/MyVoice/MyVoice.index\""} />
 
-Edge TTS needs internet access. The standalone CLI also requires voice and path options; use `tts --help` for accepted voice identifiers and required arguments in your installation. The App adapter supplies defaults for several of these and can synthesize without conversion. In TTS, `--cleanup-mode` and `--cleanup-strength` clean the output stage.
+Edge TTS needs internet access. Use `tts --help` for the accepted voice identifiers and required arguments in your installation. The App adapter relaxes several arguments and can synthesize without conversion. In TTS, `--cleanup-mode` and `--cleanup-strength` clean the output stage.
 
 ## Training stages
 

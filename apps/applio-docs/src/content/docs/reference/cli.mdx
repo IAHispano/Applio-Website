@@ -21,7 +21,7 @@ With no arguments in an interactive terminal, the launcher opens a menu for conv
 
 The App also offers `pnpm cli` and `node bin/applio.js` from its repository root. The shell launchers look for a local `.venv`, `venv`, or `env` before falling back to other Python installations. Set `PYTHON_BIN` to choose an interpreter when needed; make sure it has the App's engine dependencies. The Node launcher also accepts `PYTHON_BIN`.
 
-For the App, replace `python core.py` in the examples below with your `applio` launcher; the engine command names and flags are forwarded to the same adapter. For example:
+For the App, replace `python core.py` in the examples below with your `applio` launcher; the App adapter accepts the same engine commands and adds App utilities. For example:
 
 <Command shell="powershell" command={".\\applio.cmd infer --input-path \"input.wav\" --output-path \"converted.wav\" --pth-path \"logs/MyVoice/MyVoice.pth\""} />
 
@@ -52,44 +52,31 @@ The standalone CLI requires `--index-path`; supply an empty string if you delibe
 
 | Option | Meaning |
 | --- | --- |
-| `--pitch` | Semitone shift; positive raises pitch |
+| `--pitch` | Semitone shift (-24 to 24); positive raises pitch |
 | `--index-rate` | Retrieval blend, from 0 to 1 |
-| `--volume-envelope` | Original/converted loudness blend |
-| `--protect` | Unvoiced protection; 0.5 disables it in the current file engine |
-| `--f0-method` | A predictor accepted by your command's help |
+| `--volume-envelope` | Original/converted loudness blend, from 0 to 1 |
+| `--protect` | Unvoiced protection, from 0 to 0.5; 0.5 disables it in the current file engine |
+| `--f0-method` | Pitch predictor: `rmvpe`, `crepe`, or `fcpe` |
 | `--embedder-model` | Match the training embedder |
-| `--embedder-model-custom` | Local custom embedder directory |
+| `--embedder-model-custom` | Local custom embedder directory when using `custom` |
 | `--sid` | Speaker ID |
-| `--export-format` | Supported output format |
-| `--split-audio` | Split long audio |
+| `--export-format` | WAV, MP3, FLAC, OGG, or M4A |
 | `--f0-autotune`, `--f0-autotune-strength` | Enable and set pitch snapping |
 | `--proposed-pitch`, `--proposed-pitch-threshold` | Enable and set pitch targeting |
-| `--clean-audio`, `--clean-strength` | Enable and set output denoising |
+| `--cleanup-mode` | Optional local cleanup: `off`, `light` (FFmpeg), or `speech` (DeepFilterNet3) |
+| `--cleanup-strength` | Cleanup reduction limit from 1 to 30 dB; default 12 |
+| `--formant-shifting` | Enable formant shifting (`infer` and `batch-infer` only) |
+| `--formant-qfrency`, `--formant-timbre` | Formant width and timbre controls; both default to 1 |
 
-Boolean toggles such as `--split-audio` are flags; do not append `True`. Paired switches such as `--pretrained/--no-pretrained` select one behavior.
+Use `rmvpe`, `crepe`, or `fcpe` in CLI commands; CLI help also lists `hybrid[...]` choices that the current engine does not implement. Switch flags such as `--f0-autotune`, `--proposed-pitch`, and `--formant-shifting` take no value; do not append `True`. Paired switches such as `--pretrained/--no-pretrained` select one behavior.
 
-<Command shell="bash" command={"python core.py infer --input-path \"input.wav\" --output-path \"converted.wav\" --pth-path \"logs/MyVoice/MyVoice.pth\" --index-path \"logs/MyVoice/MyVoice.index\" --pitch 3 --f0-method rmvpe --index-rate 0.5 --split-audio"} />
+<Command shell="bash" command={"python core.py infer --input-path \"input.wav\" --output-path \"converted.wav\" --pth-path \"logs/MyVoice/MyVoice.pth\" --index-path \"logs/MyVoice/MyVoice.index\" --pitch 3 --f0-method rmvpe --index-rate 0.5 --cleanup-mode light --cleanup-strength 12"} />
 
-Default values can differ between the standalone CLI, App adapter, and UI. Set important parameters explicitly when comparing results.
+Default values can differ between the standalone CLI, App adapter, and interfaces. For example, `--index-rate` defaults to 0.3 in the standalone CLI but 0.75 in the App adapter and the file-conversion interfaces. Set important parameters explicitly when comparing results.
 
-### Formants and effects
+### Formants and cleanup
 
-Use `--formant-shifting` with `--formant-qfrency` and `--formant-timbre`. Output effects require `--post-process` and the desired effect flag.
-
-| Effect flag | Example parameter |
-| --- | --- |
-| `--reverb` | `--reverb-room-size` |
-| `--pitch-shift` | `--pitch-shift-semitones` |
-| `--limiter` | `--limiter-threshold` |
-| `--gain` | `--gain-db` |
-| `--distortion` | `--distortion-gain` |
-| `--chorus` | `--chorus-rate` |
-| `--bitcrush` | `--bitcrush-bit-depth` |
-| `--clipping` | `--clipping-threshold` |
-| `--compressor` | `--compressor-threshold` |
-| `--delay` | `--delay-seconds` |
-
-Use command help for all effect parameters and allowed ranges.
+Use `--formant-shifting` with `--formant-qfrency` and `--formant-timbre` on `infer` and `batch-infer`. `--cleanup-mode` cleans the input before conversion; in `tts` it cleans the output stage instead. `light` requires FFmpeg, while `speech` downloads its local runtime and model on first use and may suppress music or sustained singing. `--cleanup-strength` sets the reduction limit in dB.
 
 ## Batch conversion
 
@@ -103,7 +90,7 @@ The standalone CLI requires both text-source arguments, so this example supplies
 
 <Command shell="bash" command={"python core.py tts --tts-file \"\" --tts-text \"Hello from Applio.\" --tts-voice \"en-US-JennyNeural\" --output-tts-path \"speech.wav\" --output-rvc-path \"converted.wav\" --pth-path \"logs/MyVoice/MyVoice.pth\" --index-path \"logs/MyVoice/MyVoice.index\""} />
 
-Edge TTS needs internet access. Use `tts --help` for the accepted voice identifiers and required arguments in your installation. The App adapter relaxes several arguments and can synthesize without conversion.
+Edge TTS needs internet access. Use `tts --help` for the accepted voice identifiers and required arguments in your installation. The App adapter relaxes several arguments and can synthesize without conversion. In TTS, `--cleanup-mode` and `--cleanup-strength` clean the output stage.
 
 ## Training stages
 
@@ -111,9 +98,9 @@ Choose compatible architecture, sample rate, embedder, and pretrainings before s
 
 <Command shell="bash" command={"python core.py preprocess --model-name MyVoice --dataset-path \"assets/datasets/MyVoice\" --sample-rate 40000 --cpu-cores 4\npython core.py extract --model-name MyVoice --sample-rate 40000 --cpu-cores 4 --gpu 0 --f0-method rmvpe --embedder-model contentvec\npython core.py train --model-name MyVoice --sample-rate 40000 --gpu 0 --batch-size 4 --save-every-epoch 10 --total-epoch 200\npython core.py index --model-name MyVoice --index-algorithm Auto"} />
 
-Pitch and embedder settings belong to **extract**, not to the **train** command. The CLI and UI can expose different rate choices; check help at each stage.
+Pitch and embedder settings belong to **extract**, not to the **train** command. The CLI and UI can expose different rate choices; check help at each stage. Sample-rate choices differ by stage: `preprocess` and `train` accept 32, 40, or 48 kHz, while `extract` also accepts 44.1 kHz. Keep the rate consistent across all stages and pretrainings.
 
-Training options include `--vocoder`, `--pretrained` or `--no-pretrained`, custom G/D paths with `--custom-pretrained`, `--checkpointing`, and `--cache-data-in-gpu`.
+Training options include `--vocoder`, `--pretrained` or `--no-pretrained`, custom G/D paths with `--custom-pretrained`, `--checkpointing`, and `--cache-data-in-gpu`. On `preprocess`, `--cut-preprocess`, `--chunk-len`, `--overlap-len`, and `--normalization-mode` control splitting and levels; `--process-effects` enables the high-pass noise filter.
 
 <Aside type="caution">
   `--cleanup` is for clearing a previous training attempt, not resuming it. Back up the experiment and inspect your release's behavior before using it.

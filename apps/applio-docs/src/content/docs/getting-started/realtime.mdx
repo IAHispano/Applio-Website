@@ -60,7 +60,7 @@ Desktop captures and plays audio through its browser audio layer. Device availab
 
 </Steps>
 
-Gradio's native audio-device path uses PortAudio (install it yourself on Linux and macOS). Its device names and monitor controls can differ from Desktop.
+Gradio's native audio-device path uses PortAudio (install it yourself on Linux and macOS). Its device names and monitor controls can differ from Desktop. Launching `python app.py --client` switches Gradio to browser-side audio over WebSockets, with separate input/output/monitor device selectors instead of the native PortAudio list.
 
   </TabItem>
 </Tabs>

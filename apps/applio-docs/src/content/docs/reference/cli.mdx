@@ -100,7 +100,7 @@ Choose compatible architecture, sample rate, embedder, and pretrainings before s
 
 Pitch and embedder settings belong to **extract**, not to the **train** command. The CLI and UI can expose different rate choices; check help at each stage. Sample-rate choices differ by stage: `preprocess` and `train` accept 32, 40, or 48 kHz, while `extract` also accepts 44.1 kHz. Keep the rate consistent across all stages and pretrainings.
 
-Training options include `--vocoder`, `--pretrained` or `--no-pretrained`, custom G/D paths with `--custom-pretrained`, `--checkpointing`, and `--cache-data-in-gpu`. On `preprocess`, `--cut-preprocess`, `--chunk-len`, `--overlap-len`, and `--normalization-mode` control splitting and levels; `--process-effects` enables the high-pass noise filter (its CLI help text says "Disable filters", which is misleading). `python core.py train` runs index generation afterwards, which skips when `logs/<model>/<model>.index` already exists.
+Training options include `--vocoder`, `--pretrained` or `--no-pretrained`, custom G/D paths with `--custom-pretrained`, `--checkpointing`, and `--cache-data-in-gpu`. On `preprocess`, `--cut-preprocess`, `--chunk-len`, `--overlap-len`, and `--normalization-mode` control splitting and levels; `--process-effects` enables the high-pass noise filter (its CLI help text says "Disable filters", which is misleading). `python core.py train` runs index generation afterwards, which skips when an index already exists.
 
 <Aside type="caution">
   `--cleanup` is for clearing a previous training attempt, not resuming it. Back up the experiment and inspect your release's behavior before using it.

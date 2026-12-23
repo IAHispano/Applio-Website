@@ -35,7 +35,7 @@ If your model is not listed yet, finish [adding a model](/getting-started/instal
 1. Finish engine setup and [add a voice model](/getting-started/installing-inference-models/).
 2. Open **Convert Audio** and choose single-file conversion.
 3. Select the model and its matching index, if available. Match the model's training embedder.
-4. Choose an audio source in **Audio Source**: upload or drag a file, pick a clip from **Sample Library**, record with **Microphone**, or paste a single **YouTube** link to fetch audio to `assets/audios` on the engine host.
+4. Choose an audio source in **Audio Source**: upload or drag a file, pick a **Sample Library** clip, record with **Microphone**, or paste a **YouTube** link.
 5. Set pitch to **0** and select WAV or FLAC for a lossless test output. Check restored settings: Desktop remembers conversion settings per model.
 6. Start conversion once and follow the job status. If it is queued, wait or check which other job is using the engine.
 7. When the result is available, play the converted audio and compare the same phrase with your original. Download the result you want to keep.
@@ -82,7 +82,7 @@ A successful first pass produces playable audio containing the original words an
 
 </Steps>
 
-In Desktop, batch conversion offers three modes: one model for many files, many models for one file, or every selected model for every file. Batch jobs read files directly in the selected input folder (not subfolders) and skip an input when `<name>_output.wav` already exists in the output folder; remove or rename that output if you want to convert the file again. Single-file results are named `<input name>_output.wav`.
+In Desktop, batch conversion offers three modes: one model for many files, many models for one file, or every selected model for every file. Batch jobs read the selected input folder (not subfolders) and skip files whose converted output already exists; remove that output to convert them again.
 
 If a file fails, isolate it and try it in single-file mode. This separates an input-specific problem from a model or batch configuration problem.
 
@@ -109,8 +109,8 @@ Adjust one setting at a time and compare the same short clip. A higher retrieval
 - **Autotune:** adjusts the extracted pitch toward note frequencies before synthesis; strength controls the amount.
 - **Proposed Pitch:** calculates an additional shift toward the configured pitch target. Avoid combining it with a large manual shift without checking the result.
 - **Formant Shifting:** changes vocal resonance in the input-processing path. Timbre 1 is neutral; start near the defaults and compare carefully.
-- **Export Format:** WAV and FLAC are lossless; MP3, OGG, and M4A use compression. Non-WAV exports are resampled to a supported rate, so the output rate can differ from the model's rate; exporting at a higher rate does not restore missing input detail.
-- **Inference engine / ONNX precision (Desktop):** PyTorch is the default. ONNX is experimental and reuses the exported HiFi-GAN NSF decoder; other stages stay in PyTorch. ONNX precision offers Auto, FP32, and FP16, with Auto using FP16 on NVIDIA CUDA and FP32 elsewhere. Use the default Torch path first; read diagnostics if another engine fails. Standalone Applio can also export full `.onnx` models with `python core.py model-onnx-export` and load them in its inference selectors.
+- **Export Format:** WAV and FLAC are lossless; MP3, OGG, and M4A use compression. Exporting at a higher rate does not restore missing input detail.
+- **Inference engine / ONNX precision (Desktop):** PyTorch is the default. ONNX is experimental and reuses the exported HiFi-GAN NSF decoder; other stages stay in PyTorch. ONNX precision offers Auto, FP32, and FP16, with Auto using FP16 on NVIDIA CUDA and FP32 elsewhere. Use the default Torch path first; read diagnostics if another engine fails.
 
 ## Improve a poor result
 

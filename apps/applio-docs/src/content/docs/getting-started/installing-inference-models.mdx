@@ -42,7 +42,7 @@ Note the model's embedder and supported architecture where the publisher provide
 
 </Steps>
 
-**Download from Link** expects a ZIP archive (Google Drive, Hugging Face, or a direct ZIP link), not a bare `.pth` or `.index` URL. It extracts files into `logs/<archive name>/`, flattens one nested folder, and renames the `.pth` and `.index` inside to `<archive name>.pth` and `<archive name>.index`. Use the upload controls below for individual files.
+**Download from Link** expects a ZIP archive (Google Drive, Hugging Face, or a direct ZIP link), not a bare `.pth` or `.index` URL. It extracts and renames the model files after the archive name; use the upload controls below for individual files.
 
 ### Upload files you already downloaded
 
@@ -132,7 +132,7 @@ A library entry confirms that Applio found the file. A completed test conversion
   'I will test a short recording before a long file or batch.',
 ]} />
 
-Use **Inspect Model** in Desktop to read available metadata: model name, author, epochs, training steps, sampling rate, pitch guidance, vocoder, embedder, and creation date. Match the training embedder during conversion. For a multispeaker model, choose the intended speaker ID in the conversion model selector.
+Use **Inspect Model** in Desktop to read available metadata, including sampling rate, pitch guidance, vocoder, and embedder. Match the training embedder during conversion. For a multispeaker model, choose the intended speaker ID.
 
 Standard RVC and Applio-specific architectures have different compatibility. A `.pth` extension does not guarantee a model works in every RVC client. Desktop also exposes ONNX options; an arbitrary ONNX network is not a drop-in voice model. Start with a compatible inference `.pth` and follow the model author's format instructions.
 

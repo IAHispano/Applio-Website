@@ -70,7 +70,7 @@ If setup is still running, leave it open rather than starting repeated conversio
 | GPU | Setup's detected hardware and engine status. NVIDIA CUDA, supported AMD configurations, and Apple MPS have different requirements. |
 | Memory | Try a short file first. Training and realtime need different amounts of memory and compute. |
 | Disk | Space for the environment, models, datasets, checkpoints, and outputs. |
-| FFmpeg | Setup status, especially if loading or exporting audio fails. On Linux and macOS, install FFmpeg on your `PATH` for **Light cleanup (FFmpeg)** and some media formats; the Windows package bundles it. |
+| FFmpeg | Setup status, especially if loading or exporting audio fails. On Linux and macOS, install FFmpeg on your `PATH`; the Windows package includes it. |
 | PortAudio | Needed by Gradio's native realtime audio devices on Linux and macOS. |
 | Network | Setup, downloads, and Edge TTS need internet access. Downloaded voice models can be used for local conversion. |
 
@@ -109,13 +109,13 @@ Applio with Gradio runs locally and opens its interface in your browser. On Wind
 
 <Steps>
 
-1. Keep the launch process open and wait for it to print a local browser address. On first launch, the Gradio app downloads missing prerequisites: HiFi-GAN and RefineGAN generator/discriminator pretrainings, RMVPE, FCPE and Swift pitch predictors, and the ContentVec embedder. It needs internet access for these downloads.
+1. Keep the launch process open and wait for it to print a local browser address. On first launch, the Gradio app downloads missing prerequisites and pretrained assets, so it needs internet access.
 2. Open the printed address, rather than assuming a fixed port. Check that the interface finishes loading.
 3. Open **Models** and [add a voice model](/getting-started/installing-inference-models/), then [convert a short file](/getting-started/inference/).
 
 </Steps>
 
-Gradio generation actions (conversion, TTS, training, and realtime) also require checking **I agree to the terms of use** before starting; that box is unchecked by default. Desktop shows its terms once on first run instead.
+Gradio requires checking **I agree to the terms of use** before starting a job; that box is unchecked by default. Desktop shows its terms once on first run.
 
 Closing the launch process stops the local service; an open browser tab does not keep it running. If no address appears, read the terminal error before retrying. If the page opens but a job fails, collect the job error and terminal log.
 

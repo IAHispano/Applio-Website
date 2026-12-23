@@ -69,13 +69,11 @@ In **Settings**, you can change language and appearance, inspect engine status, 
 | --- | --- |
 | **Preferences** | Interface language, model/index search boxes, and Discord Rich Presence |
 | **Appearance** | Themes, colors, and interface font |
-| **Audio engine** | Training compute precision (`fp32`, `fp16`, `bf16`) and RMVPE high-register pitch detection |
+| **Audio engine** | Training compute precision and high-register pitch detection |
 | **Storage** | **Training Data Folder** for models and training runs, plus **Disk & Cache Storage** to inspect and clean temporary uploads and outputs |
 | **Bridge Mode**, **API & Privacy**, **Updates**, **Application** | Remote access, local API keys, version updates, and restarting or quitting |
 
 Changing the **Training Data Folder** requires a restart to move files. See [storage and migration](/guides/moving-to-desktop/).
-
-Precision settings are separate: **Audio engine** affects training, conversion's **ONNX precision** affects the experimental ONNX decoder, and realtime's **FP16 HiFi-GAN decoder (CUDA)** affects the live stream.
 
 Download or copy results you want to keep. Temporary output and upload files can be cleaned up by the app.
 

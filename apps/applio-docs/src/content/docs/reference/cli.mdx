@@ -100,7 +100,7 @@ Choose compatible architecture, sample rate, embedder, and pretrainings before s
 
 Pitch and embedder settings belong to **extract**, not to the **train** command. The CLI and UI can expose different rate choices; check help at each stage. Sample-rate choices differ by stage: `preprocess` and `train` accept 32, 40, or 48 kHz, while `extract` also accepts 44.1 kHz. Keep the rate consistent across all stages and pretrainings.
 
-Training options include `--vocoder`, `--pretrained` or `--no-pretrained`, custom G/D paths with `--custom-pretrained`, `--checkpointing`, and `--cache-data-in-gpu`. On `preprocess`, `--cut-preprocess`, `--chunk-len`, `--overlap-len`, and `--normalization-mode` control splitting and levels; `--process-effects` enables the high-pass noise filter.
+Training options include `--vocoder`, `--pretrained` or `--no-pretrained`, custom G/D paths with `--custom-pretrained`, `--checkpointing`, and `--cache-data-in-gpu`. On `preprocess`, `--cut-preprocess`, `--chunk-len`, `--overlap-len`, and `--normalization-mode` control splitting and levels; `--process-effects` enables the high-pass noise filter (its CLI help text says "Disable filters", which is misleading). `python core.py train` runs index generation afterwards, which skips when `logs/<model>/<model>.index` already exists.
 
 <Aside type="caution">
   `--cleanup` is for clearing a previous training attempt, not resuming it. Back up the experiment and inspect your release's behavior before using it.
@@ -110,9 +110,9 @@ See [training](/getting-started/training/) for checkpoint continuation and outpu
 
 ## Model and analysis utilities
 
-<Command shell="bash" command={"python core.py model-information --pth-path \"logs/MyVoice/MyVoice.pth\"\npython core.py model-blender --model-name Blended --pth-path-1 \"logs/VoiceA/VoiceA.pth\" --pth-path-2 \"logs/VoiceB/VoiceB.pth\" --ratio 0.5\npython core.py audio-analyzer --input-path \"input.wav\"\npython core.py tensorboard"} />
+<Command shell="bash" command={"python core.py model-information --pth-path \"logs/MyVoice/MyVoice.pth\"\npython core.py model-onnx-export --pth-path \"logs/MyVoice/MyVoice.pth\"\npython core.py model-blender --model-name Blended --pth-path-1 \"logs/VoiceA/VoiceA.pth\" --pth-path-2 \"logs/VoiceB/VoiceB.pth\" --ratio 0.5\npython core.py audio-analyzer --input-path \"input.wav\"\npython core.py tensorboard"} />
 
-Blending needs compatible models and does not generate an index. The ratio weights the first model: 0 selects the second, 1 selects the first, and 0.5 gives equal weight.
+`model-onnx-export` writes an `.onnx` model that Applio's inference selectors can load. Blending needs compatible models and does not generate an index. The ratio weights the first model: 0 selects the second, 1 selects the first, and 0.5 gives equal weight.
 
 Download a model or engine prerequisites:
 

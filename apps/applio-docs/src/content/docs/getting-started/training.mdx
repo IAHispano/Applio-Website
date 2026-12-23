@@ -30,6 +30,8 @@ Use clean recordings of the intended speaker with varied phrases, pitches, and d
 
 In Desktop, upload audio through **Training** or select a dataset path on the computer running Applio. Gradio commonly uses folders under `assets/datasets`.
 
+Preprocessing reads `.wav`, `.mp3`, `.flac`, and `.ogg` files. For multiple speakers, use integer-named subfolders (`0`, `1`, ...); subfolders with other names are skipped. In Gradio's **Dataset Path** dropdown, only folders containing audio directly are listed, so type the root path of a multispeaker dataset manually.
+
 For multiple speakers, preserve numeric subfolders:
 
 <FileTree title="Multispeaker training folders" items={[
@@ -125,7 +127,7 @@ Choose **Manual Training Setup** to run the stages separately:
 1. Open **Preprocess Dataset** and use **Run Preprocess**. Confirm the dataset path and sampling rate, then wait for successful completion.
 2. Open **Extract Features** and use **Run Extraction** with the intended pitch method and embedder. Wait for the extraction job to finish.
 3. Open **Model Training** and use **Start Training** after reviewing the compatible G/D pair, batch size, epochs, and save settings.
-4. Use **Generate Index** when you want retrieval data for this experiment. Keep the index with the inference model from that experiment.
+4. Use **Generate Index** when you want retrieval data for this experiment. Keep the index with the inference model from that experiment. Index generation skips if `logs/<model>/<model>.index` already exists; remove that file before regenerating it from updated features.
 
 </Steps>
 
@@ -192,4 +194,4 @@ Use the same experiment name, architecture, sample rate, embedder/features, and 
 
 Before starting the continuation, check the completed epoch in the existing run and confirm the new target is higher. Watch the first resumed log messages to confirm that the intended checkpoint is loaded. If it starts from an unexpected state, stop and inspect the experiment rather than overwriting more files.
 
-Back up the entire experiment before changing its settings. Fresh/cleanup options are intended for a new run, not continuation. See [storage and backups](/guides/moving-to-desktop/).
+Back up the entire experiment before changing its settings. **Fresh Training** and CLI `--cleanup` remove prior `G_*.pth`/`D_*.pth` checkpoints, `.0` state files, `added*.index`, and `eval/` files; they do not delete exported inference `.pth` files or TensorBoard event logs. These options are intended for a new run, not continuation. See [storage and backups](/guides/moving-to-desktop/).

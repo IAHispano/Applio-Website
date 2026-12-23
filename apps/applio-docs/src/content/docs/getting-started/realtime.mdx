@@ -60,7 +60,7 @@ Desktop captures and plays audio through its browser audio layer. Device availab
 
 </Steps>
 
-Gradio's native audio-device path uses PortAudio. Its device names and monitor controls can differ from Desktop.
+Gradio's native audio-device path uses PortAudio (install it yourself on Linux and macOS). Its device names and monitor controls can differ from Desktop. Launching `python app.py --client` switches Gradio to browser-side audio over WebSockets, with separate input/output/monitor device selectors instead of the native PortAudio list.
 
   </TabItem>
 </Tabs>
@@ -99,14 +99,16 @@ If Applio monitoring sounds correct but the destination recording does not, trou
 
 | Control | Effect |
 | --- | --- |
-| **Chunk Size** | Smaller chunks can reduce delay but leave less time for processing. Increase it if audio drops or breaks up. |
+| **Chunk Size (ms)** | Smaller chunks can reduce delay but leave less time for processing. Increase it if audio drops or breaks up. |
 | **Auto chunk size** | Lets Desktop choose a block size; use it as a starting point where available. |
-| **Crossfade Overlap Size** | Smooths transitions between blocks. More overlap adds context and work. |
-| **Extra Conversion Size** | Includes past audio as context. Larger values increase memory and processing cost. |
-| **Enable VAD / Silence Threshold** | Controls voice activity handling. A threshold that is too high can cut off quiet speech. |
-| **Input Gain** | Changes the level reaching conversion. Reduce it if the input clips. |
-| **Output Gain / Monitor volume** | Changes playback level; check the destination recording as well as local monitoring. |
+| **Crossfade Overlap Size (s)** | Smooths transitions between blocks. More overlap adds context and work. |
+| **Extra Conversion Size (s)** | Includes past audio as context. Larger values increase memory and processing cost. |
+| **Enable VAD / Silence Threshold (dB)** | Controls voice activity handling. A threshold that is too high can cut off quiet speech. |
+| **Input Gain (%)** | Changes the level reaching conversion. Reduce it if the input clips. |
+| **Output Gain / Monitor volume (%)** | Changes playback level; check the destination recording as well as local monitoring. |
 | **Formant Shifting** | Adds about 64 ms of audio delay while active; timbre 1 is neutral. |
+
+Realtime starts with index ratio **0** instead of file conversion's **0.75**; check it if a model sounds different live.
 
 ### Tune one variable at a time
 

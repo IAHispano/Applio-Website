@@ -39,7 +39,7 @@ Inspect its architecture, sample rate, embedder, and file format. A D checkpoint
   </Accordion>
   <Accordion title="Index error">
 
-Try conversion without the index, then verify the matching index. Regenerate only if you have the experiment's extracted features.
+Try conversion without the index, then verify the matching index. Regenerate only if you have the experiment's extracted features, and remove the existing `logs/<model>/<model>.index` first: generation skips when that file is present.
 
   </Accordion>
   <Accordion title="Out of GPU memory">
@@ -102,7 +102,7 @@ These examples use hyphenated Click commands and flags. See [CLI reference](/ref
 
 <Steps>
 
-1. Open **Report a Bug** in Desktop or **Report a Bug** in Gradio and collect the available diagnostics.
+1. Open **Report a Bug** in Desktop to copy system diagnostics and optionally record your screen. In Gradio, **Report a Bug** only records the screen; copy error text from the failed job log or the **Terminal** page.
 2. Copy the failed job's relevant log, including the first error and final message.
 3. Write the steps, expected behavior, and what actually happened.
 4. Include the interface, version, OS, GPU, model metadata, and any non-default settings.

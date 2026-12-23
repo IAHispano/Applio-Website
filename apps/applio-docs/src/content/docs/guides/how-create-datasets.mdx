@@ -42,7 +42,7 @@ Select **Use this dataset for training** when the prepared copy is ready.
 
 ## Export and organize
 
-Use lossless WAV or FLAC where possible. Converting a lossy source into WAV does not restore lost information. Training preprocessing resamples input files to the selected model rate; that rate must match the architecture and pretrainings.
+Use lossless WAV or FLAC where possible. Converting a lossy source into WAV does not restore lost information. Training preprocessing accepts `.wav`, `.mp3`, `.flac`, and `.ogg`, and resamples input files to the selected model rate; that rate must match the architecture and pretrainings.
 
 <FileTree title="Single-speaker dataset" items={[
   {
@@ -86,7 +86,7 @@ For multispeaker training:
   }
 ]} />
 
-Desktop can upload files or use a host-side dataset path. Ensure the selected method preserves speaker folders when needed. Gradio commonly uses folders under `assets/datasets`.
+Desktop can upload files or use a host-side dataset path. Ensure the selected method preserves integer-named speaker folders when needed; Gradio's **Dataset Path** dropdown only lists folders with audio directly, so type the root path of a multispeaker dataset. Gradio commonly uses folders under `assets/datasets`.
 
 <Aside type="tip">
   Hold back a few recordings for evaluation. Use the same held-out clips to compare checkpoints so that training progress is judged on audio the model did not train on.

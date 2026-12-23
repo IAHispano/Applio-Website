@@ -42,12 +42,14 @@ Note the model's embedder and supported architecture where the publisher provide
 
 </Steps>
 
+**Download from Link** expects a ZIP archive (Google Drive, Hugging Face, or a direct ZIP link), not a bare `.pth` or `.index` URL. It extracts files into `logs/<archive name>/`, flattens one nested folder, and renames the `.pth` and `.index` inside to `<archive name>.pth` and `<archive name>.index`. Use the upload controls below for individual files.
+
 ### Upload files you already downloaded
 
 <Steps>
 
 1. In **Models**, open **Download Models** and find **Upload Model Files**.
-2. Choose the extracted inference `.pth` and use **Save File**. Add the matching `.index` through the same controls if you have one.
+2. Choose the extracted inference `.pth` (or `.onnx`) and use **Save File**. Add the matching `.index` through the same controls if you have one. Uploads accept individual model files, not archives.
 3. Wait for each upload to finish, then refresh **Model Library**.
 4. Inspect the model and use it for the short conversion test below.
 
@@ -63,7 +65,7 @@ You are ready to continue when the model appears in **Model Library**. A complet
 <Steps>
 
 1. Open **Models** (called **Download** in older Gradio releases).
-2. Paste the model link into its download panel, or upload extracted model files using **Drop Files**.
+2. Paste a ZIP model link into its download panel, or upload individual extracted `.pth`/`.index` files using **Drop Files**. **Drop Files** rejects archives.
 3. Wait for completion, then refresh the model list in **Convert Audio** (or **Inference** in older releases).
 
 </Steps>
@@ -130,7 +132,7 @@ A library entry confirms that Applio found the file. A completed test conversion
   'I will test a short recording before a long file or batch.',
 ]} />
 
-Use **Inspect Model** in Desktop to read available metadata: sample rate, version, pitch guidance, embedder, vocoder, and speaker count. Match the training embedder during conversion. For a multispeaker model, choose the intended speaker ID.
+Use **Inspect Model** in Desktop to read available metadata: model name, author, epochs, training steps, sampling rate, pitch guidance, vocoder, embedder, and creation date. Match the training embedder during conversion. For a multispeaker model, choose the intended speaker ID in the conversion model selector.
 
 Standard RVC and Applio-specific architectures have different compatibility. A `.pth` extension does not guarantee a model works in every RVC client. Desktop also exposes ONNX options; an arbitrary ONNX network is not a drop-in voice model. Start with a compatible inference `.pth` and follow the model author's format instructions.
 

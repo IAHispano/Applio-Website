@@ -7,7 +7,7 @@ sidebar:
 
 import { Workflow, SvgDiagram } from '../../../components/content/index';
 
-Applio uses **retrieval-based voice conversion (RVC)**. A recording supplies the content and performance; a trained generator synthesizes it with another voice's characteristics. Retrieved features can reinforce the target timbre.
+Applio supports two voice conversion engines: **HSVC V5** (causal 48 kHz harmonic-spectral synthesis with built-in One-Shot VC, Auto-SR, and offline 9-language TTS) and classic **retrieval-based voice conversion (RVC)**. In both architectures, a recording supplies the content and performance while a neural generator synthesizes it with another voice's characteristics, with optional FAISS retrieval reinforcing target timbre. See the [HSVC V5 guide](/getting-started/hsvc/) for HSVC-specific workflows.
 
 ## File-conversion pipeline
 
@@ -64,7 +64,7 @@ KMeans can reduce the feature set before the engine builds the FAISS index. The 
 
 ### Synthesis and protection
 
-The generator receives content features, speaker ID, and pitch information where supported. Vocoder choices exposed by Applio include **HiFi-GAN**, **MRF HiFi-GAN**, and **RefineGAN**. Their architectures and pretrained weights are not interchangeable.
+The generator receives content features, speaker ID, and pitch information where supported. Architecture and vocoder choices exposed by Applio include **HSVC V5** (causal 200 Hz harmonic-spectral iSTFT synthesis with `spin-v2` conditioning, a `-240 dBFS` silence gate, and native 16–48 kHz multi-rate adaptation) and RVC v2 (**HiFi-GAN**, **MRF HiFi-GAN**, and **RefineGAN**). Their architectures and pretrained weights are not interchangeable.
 
 For pitch-guided conversion, unvoiced protection blends original features into unvoiced sections. In the current file engine, this branch runs below a protection value of 0.5; lower values retain more original unvoiced features.
 

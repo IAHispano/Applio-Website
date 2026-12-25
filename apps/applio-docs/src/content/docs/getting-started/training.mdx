@@ -10,6 +10,10 @@ import { desktop, gradio } from '../../../../../../shared/screenshots';
 
 Training learns a voice from recordings. Dataset quality, coverage, and compatible settings matter more than simply increasing epochs.
 
+<Aside type="tip">
+  Training with **HSVC V5**? Use **Auto-SR** (`--sample-rate auto`) and **HSVC Native Single-Pass** preparation with `spin-v2` to adapt the universal 48 kHz base in ~13 minutes (100 epochs) with automatic bandwidth detection. See the [HSVC V5 training guide](/getting-started/hsvc/#train-an-hsvc-v5-model).
+</Aside>
+
 ## Plan a first training run
 
 Start with a new experiment and one reviewed dataset. Keep a short recording out of the training data so you can compare saved models using a voice sample the run has not learned from.

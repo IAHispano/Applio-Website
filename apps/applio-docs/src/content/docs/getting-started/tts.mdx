@@ -8,7 +8,7 @@ sidebar:
 import { Steps, Aside, Tabs, TabItem, Screenshot, Checklist, Workflow } from '../../../components/content/index';
 import { desktop, gradio } from '../../../../../../shared/screenshots';
 
-Applio uses **Edge TTS** to synthesize speech, then can convert that audio with an RVC model. The TTS voice provides the language and delivery; the conversion model changes the voice characteristics.
+Applio supports two text-to-speech engines: **Native HSVC TTS** (offline 48 kHz 9-language flow-matching synthesis powered by `HSTTS-Base-48k_v5_31M`, reusing any trained HSVC voice checkpoint, 597 built-in voices, or a 3–10 s One-Shot reference clip) and **Edge TTS** (online Microsoft voices followed by optional HSVC or RVC conversion). For offline Native HSVC TTS and One-Shot TTS walkthroughs, see the [HSVC V5 guide](/getting-started/hsvc/#native-48-khz-text-to-speech-hstts).
 
 <Workflow title="From text to the converted voice" steps={[
   { title: 'Text', description: 'Start with a short sentence in the language you want to speak.' },

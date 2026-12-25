@@ -119,6 +119,14 @@ Training options include `--vocoder`, `--pretrained` or `--no-pretrained`, custo
   `--cleanup` is for clearing a previous training attempt, not resuming it. Back up the experiment and inspect your release's behavior before using it.
 </Aside>
 
+### HSVC V5 CLI shortcuts
+
+HSVC V5 adds single-pass dataset preparation (`hsvc-prepare`), `Auto-SR`, One-Shot VC (`--hsvc-ref-audio`), and offline Native TTS (`--tts-mode hsvc-native`):
+
+<Command shell="bash" command={"# Single-pass preparation with Auto-SR + spin-v2\npython core.py hsvc-prepare --model-name MyVoice --dataset-path \"assets/datasets/MyVoice\" --sample-rate auto --embedder-model spin-v2\n\n# Fine-tune HSVC V5 (universal 48 kHz base adapts to Auto-SR)\npython core.py train --architecture HSVC --model-name MyVoice --sample-rate auto --gpu 0 --batch-size 4 --save-every-epoch 20 --total-epoch 100\n\n# One-Shot VC and Native HSVC TTS\npython core.py infer --input-path \"in.wav\" --output-path \"out.wav\" --pth-path \"\" --index-path \"\" --hsvc-ref-audio \"ref_6s.wav\"\npython core.py tts --tts-mode hsvc-native --hstts-voice-source custom --hstts-language en --hstts-steps 16 --pth-path \"logs/MyVoice/MyVoice.pth\" --tts-text \"Hello from HSVC V5.\" --output-tts-path \"tts.wav\""} />
+
+See the [HSVC V5 guide](/getting-started/hsvc/) for full workflow details.
+
 See [training](/getting-started/training/) for checkpoint continuation and output selection.
 
 ## Model and analysis utilities

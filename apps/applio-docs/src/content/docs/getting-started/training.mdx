@@ -10,6 +10,10 @@ import { desktop, gradio } from '../../../../../../shared/screenshots';
 
 Training learns a voice from recordings. Dataset quality, coverage, and compatible settings matter more than simply increasing epochs.
 
+<Aside type="tip">
+  **RVC** is the default training architecture. To train with **HSVC V5** instead, switch **Architecture** to **HSVC** (available in both Desktop and Gradio) and use **Auto-SR** (`--sample-rate auto`) with **HSVC Native Single-Pass** preparation and `spin-v2` (~13 minutes for 100 epochs on an 8 GB GPU). See the [HSVC V5 training guide](/getting-started/hsvc/#train-an-hsvc-v5-model).
+</Aside>
+
 ## Plan a first training run
 
 Start with a new experiment and one reviewed dataset. Keep a short recording out of the training data so you can compare saved models using a voice sample the run has not learned from.
@@ -72,9 +76,10 @@ A scan is a starting point for listening. Reducing peaks cannot recover audio al
 
 | Setting | How to choose |
 | --- | --- |
+| **Architecture** | **RVC** (default) for classic HiFi-GAN / RefineGAN models, or **HSVC** for HSVC V5 causal 48 kHz models with Auto-SR and Native TTS reuse. |
 | **Model Name** | A distinct experiment name. Reusing a name can reuse existing training artifacts. |
-| **Sampling Rate** | Match the architecture, vocoder, and G/D pretrainings. HiFi-GAN offers 32, 40, and 48 kHz; RefineGAN offers 24 or 32 kHz. |
-| **Vocoder** | HiFi-GAN, MRF HiFi-GAN, or RefineGAN as offered by your interface. Applio-specific architectures may not load in other RVC clients. |
+| **Sampling Rate** | Match the architecture, vocoder, and G/D pretrainings. RVC HiFi-GAN offers 32, 40, and 48 kHz; RefineGAN offers 24 or 32 kHz; HSVC V5 defaults to **`auto`** (Auto-SR 16–48 kHz, or any explicit rate from 16 to 48 kHz). |
+| **Vocoder** | For RVC: HiFi-GAN (default), MRF HiFi-GAN, or RefineGAN. For HSVC: fixed to the HSVC V5 harmonic-spectral iSTFT decoder. Applio-specific architectures may not load in third-party RVC clients. |
 | **Embedder** | Record the exact choice and custom path. Use it again during inference. |
 | **Pretrained G/D** | Use a compatible pair matching the architecture, sample rate, and pitch configuration. |
 | **Batch Size** | Choose a value that fits available VRAM. Reduce it if training runs out of memory. |

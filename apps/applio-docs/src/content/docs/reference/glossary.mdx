@@ -10,6 +10,10 @@ sidebar:
 | Term | Meaning |
 | --- | --- |
 | **RVC** | Retrieval-based voice conversion: synthesis from input content/pitch features with optional retrieved training features |
+| **HSVC** | Harmonic-Spectral Voice Conversion: Applio's causal 48 kHz iSTFT architecture with `spin-v2`, `-240 dBFS` silence gating, Auto-SR, One-Shot cloning, and native TTS |
+| **HSTTS** | Multilingual 9-language flow-matching TTS frontend that drives frozen HSVC V5 voice checkpoints directly at 48 kHz |
+| **Auto-SR** | HSVC's modulation-gated bandwidth detector that measures active vocal bandwidth and adapts training natively across 16–48 kHz |
+| **One-Shot VC / TTS** | Zero-shot voice cloning or within-singer vocal-color steering from a 3–10 s reference clip via HSVC's 5.1 MiB Reference Encoder |
 | **Inference** | Using a trained model to convert audio |
 | **Embedder** | Network that extracts content features; match it between training and inference |
 | **ContentVec / HuBERT / Spin** | Model families used for feature extraction |
@@ -59,7 +63,7 @@ sidebar:
 | **Formant shifting** | Optional vocal-resonance adjustment using Quefrency and Timbre controls |
 | **Protect** | Retains more original features in unvoiced regions; 0.5 disables current file-path protection |
 | **Volume envelope** | Loudness variation over time |
-| **TTS** | Text-to-speech; Applio uses Edge TTS with optional subsequent conversion |
+| **TTS** | Text-to-speech; Applio supports Edge TTS + RVC (default), Edge TTS + HSVC, and offline Native HSVC TTS (HSTTS) |
 | **WAV / FLAC** | Formats commonly used to retain lossless audio |
 | **MP3 / OGG / M4A** | Supported export choices; encoding and playback support depend on the format/runtime |
 | **Voice Focus** | Optional local microphone noise cleanup in Desktop realtime |

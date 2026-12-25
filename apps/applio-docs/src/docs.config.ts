@@ -49,6 +49,10 @@ export const docsConfig = createDocsConfig({
 				{ label: "Convert audio", href: "/getting-started/inference/" },
 				{ label: "Realtime", href: "/getting-started/realtime/" },
 				{ label: "Text to speech", href: "/getting-started/tts/" },
+				{
+					label: "HSVC V5 (VC, One-Shot & TTS)",
+					href: "/getting-started/hsvc/",
+				},
 			],
 		},
 		{
@@ -130,9 +134,9 @@ export const docsConfig = createDocsConfig({
 		welcomeMessage:
 			"Ask anything about Applio Desktop, voice conversion, dataset preparation, model training, or CLI flags. Runs 100% locally on your device.",
 		suggestedQuestions: [
+			"How do I use HSVC V5 for voice conversion, One-Shot cloning, or Native TTS?",
 			"How do I install Applio and add a voice model?",
 			"How should I prepare a dataset and train a voice model?",
-			"How do I use Realtime voice conversion or TTS?",
 			"What CLI flags are available for inference and training?",
 		],
 	},

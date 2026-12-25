@@ -10,6 +10,10 @@ import { desktop, gradio } from '../../../../../../shared/screenshots';
 
 Voice conversion changes the speaker characteristics of a recording. It uses the original words, rhythm, and pitch contour; it does not generate a new performance from text. For a song, use an isolated vocal rather than the full music mix.
 
+<Aside type="tip">
+  **RVC** and **HSVC V5** checkpoints are both supported automatically—just select any `.pth` file and Applio detects its architecture and embedder. For zero-shot **HSVC One-Shot** voice cloning or vocal-color steering from a 3–10 s reference clip, switch **Voice Mode** to **HSVC One-Shot** or read the [HSVC V5 guide](/getting-started/hsvc/).
+</Aside>
+
 ## Before you start
 
 Use a short recording, for example 10-20 seconds of clear speech or an isolated vocal. Keep the original so you can compare the same phrase after each change.
@@ -98,7 +102,7 @@ For CLI automation, see [batch inference](/reference/cli/#batch-conversion). For
 | **Search Feature Ratio** | Blends retrieved index features with input features. 0 disables their influence; larger values increase it. This is not the number of neighbors searched. |
 | **Volume Envelope** | Blends loudness behavior: 0 follows the original envelope more closely; 1 retains the converted envelope. |
 | **Protect Voiceless Consonants** | Reduces conversion influence on unvoiced sections when pitch guidance is active. In the current engine, values below 0.5 enable protection; 0.5 disables it. Lower values provide stronger protection. |
-| **Pitch extraction algorithm** | Estimates F0. Use the available choices in your release; current Desktop offers RMVPE, FCPE, CREPE, and Swift. |
+| **Pitch extraction algorithm** | Estimates F0. Use the available choices in your release; Desktop and Gradio expose `rmvpe` (default), `auto` (RMVPE with SwiftF0 high-register safety, recommended for HSVC V5), `fcpe`, `crepe`, and `swift`. |
 | **Embedder Model** | Extracts content features. Use the same embedder used in training. |
 
 Adjust one setting at a time and compare the same short clip. A higher retrieval ratio is not automatically better.
@@ -110,7 +114,8 @@ Adjust one setting at a time and compare the same short clip. A higher retrieval
 - **Proposed Pitch:** calculates an additional shift toward the configured pitch target. Avoid combining it with a large manual shift without checking the result.
 - **Formant Shifting:** changes vocal resonance in the input-processing path. Timbre 1 is neutral; start near the defaults and compare carefully.
 - **Export Format:** WAV and FLAC are lossless; MP3, OGG, and M4A use compression. Exporting at a higher rate does not restore missing input detail.
-- **Inference engine / ONNX precision (Desktop):** PyTorch is the default. ONNX is experimental and reuses the exported HiFi-GAN NSF decoder; other stages stay in PyTorch. ONNX precision offers Auto, FP32, and FP16, with Auto using FP16 on NVIDIA CUDA and FP32 elsewhere. Use the default Torch path first; read diagnostics if another engine fails.
+- **HSVC Auto-Gain / HSVC Clarity:** HSVC-specific post-synthesis controls exposed when converting with HSVC checkpoints. Auto-Gain (on by default) stabilizes loudness; Clarity boosts upper-harmonic definition on dull source recordings.
+- **Inference engine / ONNX precision (Desktop):** PyTorch is the default. ONNX is experimental and reuses the exported HiFi-GAN NSF decoder (RVC only); other stages stay in PyTorch. ONNX precision offers Auto, FP32, and FP16, with Auto using FP16 on NVIDIA CUDA and FP32 elsewhere. Use the default Torch path first; read diagnostics if another engine fails.
 
 ## Improve a poor result
 

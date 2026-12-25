@@ -56,7 +56,7 @@ The standalone CLI requires `--index-path`; supply an empty string if you delibe
 | `--index-rate` | Retrieval blend, from 0 to 1 |
 | `--volume-envelope` | Original/converted loudness blend, from 0 to 1 |
 | `--protect` | Unvoiced protection, from 0 to 0.5; 0.5 disables it in the current file engine |
-| `--f0-method` | Pitch predictor: `rmvpe`, `crepe`, or `fcpe` |
+| `--f0-method` | Pitch predictor: `rmvpe` (default), `auto`, `crepe`, `fcpe`, or `swift` |
 | `--embedder-model` | Match the training embedder |
 | `--embedder-model-custom` | Local custom embedder directory when using `custom` |
 | `--sid` | Speaker ID |
@@ -67,6 +67,9 @@ The standalone CLI requires `--index-path`; supply an empty string if you delibe
 | `--cleanup-strength` | Cleanup reduction limit from 1 to 30 dB; default 12 |
 | `--formant-shifting` | Enable formant shifting (`infer` and `batch-infer` only) |
 | `--formant-qfrency`, `--formant-timbre` | Formant width and timbre controls; both default to 1 |
+| `--hsvc-ref-audio` | Optional 3–10 s reference clip for HSVC V5 One-Shot cloning or vocal-color steering |
+| `--hsvc-auto-gain` / `--no-hsvc-auto-gain` | Enable (default) or disable HSVC automatic output gain matching |
+| `--hsvc-clarity` / `--no-hsvc-clarity` | Enable or disable (default) HSVC upper-harmonic clarity enhancement |
 
 Use `rmvpe`, `crepe`, or `fcpe` in CLI commands; CLI help also lists `hybrid[...]` choices that the current engine does not implement. Switch flags such as `--f0-autotune`, `--proposed-pitch`, and `--formant-shifting` take no value; do not append `True`. Paired switches such as `--pretrained/--no-pretrained` select one behavior.
 
@@ -105,6 +108,14 @@ Training options include `--vocoder`, `--pretrained` or `--no-pretrained`, custo
 <Aside type="caution">
   `--cleanup` is for clearing a previous training attempt, not resuming it. Back up the experiment and inspect your release's behavior before using it.
 </Aside>
+
+### HSVC V5 CLI shortcuts
+
+By default, `train` uses `--architecture RVC` and `tts` uses `--tts-mode edge-rvc`. HSVC V5 adds `--architecture HSVC`, single-pass dataset preparation (`hsvc-prepare`), `Auto-SR`, One-Shot VC (`--hsvc-ref-audio`), and offline Native TTS (`--tts-mode hsvc-native` or `edge-hsvc`):
+
+<Command shell="bash" command={"# Single-pass preparation with Auto-SR + spin-v2\npython core.py hsvc-prepare --model-name MyVoice --dataset-path \"assets/datasets/MyVoice\" --sample-rate auto --embedder-model spin-v2\n\n# Fine-tune HSVC V5 (universal 48 kHz base adapts to Auto-SR)\npython core.py train --architecture HSVC --model-name MyVoice --sample-rate auto --gpu 0 --batch-size 4 --save-every-epoch 20 --total-epoch 100\n\n# One-Shot VC and Native HSVC TTS\npython core.py infer --input-path \"in.wav\" --output-path \"out.wav\" --pth-path \"\" --index-path \"\" --hsvc-ref-audio \"ref_6s.wav\"\npython core.py tts --tts-mode hsvc-native --hstts-voice-source custom --hstts-language en --hstts-steps 16 --pth-path \"logs/MyVoice/MyVoice.pth\" --tts-text \"Hello from HSVC V5.\" --output-tts-path \"tts.wav\""} />
+
+See the [HSVC V5 guide](/getting-started/hsvc/) for full workflow details.
 
 See [training](/getting-started/training/) for checkpoint continuation and output selection.
 

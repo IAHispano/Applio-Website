@@ -1,6 +1,6 @@
 ---
 title: "Text to speech"
-description: "Generate speech with Edge TTS and convert it with an Applio voice model."
+description: "Generate speech with Edge TTS + RVC (default), Edge TTS + HSVC, or offline Native HSVC TTS."
 sidebar:
   order: 6
 ---
@@ -8,7 +8,7 @@ sidebar:
 import { Steps, Aside, Tabs, TabItem, Screenshot, Checklist, Workflow } from '../../../components/content/index';
 import { desktop, gradio } from '../../../../../../shared/screenshots';
 
-Applio uses **Edge TTS** to synthesize speech, then can convert that audio with an RVC model. The TTS voice provides the language and delivery; the conversion model changes the voice characteristics.
+Applio supports three **Speech Engine** modes in both Desktop and Gradio: **Edge TTS + RVC** (default, online Microsoft voices converted through an RVC model), **Edge TTS + HSVC** (online Edge TTS voices converted through an HSVC model), and **Native HSVC** (offline 48 kHz 9-language flow-matching synthesis powered by `HSTTS-Base-48k_v5_31M`, reusing any trained HSVC voice checkpoint, 597 built-in voices, or a 3–10 s One-Shot reference clip). For offline Native HSVC TTS and One-Shot TTS walkthroughs, see the [HSVC V5 guide](/getting-started/hsvc/#native-48-khz-text-to-speech-hstts).
 
 <Workflow title="From text to the converted voice" steps={[
   { title: 'Text', description: 'Start with a short sentence in the language you want to speak.' },
@@ -36,7 +36,7 @@ If you have not used the model yet, [test it with a recording](/getting-started/
 
 <Steps>
 
-1. Open **Text to Speech**. Choose **Write text** for a first test and enter one or two sentences. Use **Upload file** when you are ready to supply a `.txt` script.
+1. Open **Text to Speech**. Keep **Speech Engine** on **Edge TTS + RVC** (default) for classic RVC voices, or switch to **Edge TTS + HSVC** or **Native HSVC** for HSVC workflows. Choose **Write text** for a first test and enter one or two sentences. Use **Upload file** when you are ready to supply a `.txt` script.
 2. Choose a voice under **TTS Voices** that matches the language of the text. Start with a neutral speed and leave **Audio cleanup** off.
 3. Select the inference voice model, its matching index if available, and its training embedder. Check any saved model settings before starting.
 4. Select **Convert Speech** once. Follow the job while speech synthesis and voice conversion run.
@@ -52,7 +52,7 @@ If **Convert Speech** is unavailable, check its explanation: a model must be sel
 
 <Steps>
 
-1. Open **TTS** and choose the inference model, matching index if supplied, and embedder.
+1. Open **TTS**, select **Speech Engine** (**Edge TTS + RVC** by default, **Edge TTS + HSVC**, or **Native HSVC**), and choose the inference model, matching index if supplied, and embedder.
 2. Under **Text to Speech**, enter a short sentence. For a `.txt` script, use **File to Speech** instead.
 3. Select a voice under **TTS Voices** matching your text's language and check **TTS Speed**.
 4. Check the source-speech and converted-output paths if your release exposes them, then select **Convert**. Keep the launch process running.

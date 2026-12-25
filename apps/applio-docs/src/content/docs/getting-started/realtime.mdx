@@ -10,6 +10,10 @@ import { desktop, gradio } from '../../../../../../shared/screenshots';
 
 Realtime converts microphone audio in small blocks. Its latency includes capture, processing, buffering, and playback. A GPU that can convert files may still be too slow for your chosen realtime settings.
 
+<Aside type="tip">
+  Realtime supports both **RVC** (default) and **HSVC V5** checkpoints automatically—load any HSVC `.pth` model for causal `80 ms` streaming with automatic `spin-v2` detection, and switch freely between RVC and HSVC models. See [HSVC V5 realtime streaming](/getting-started/hsvc/#realtime-streaming).
+</Aside>
+
 Use headphones while monitoring to prevent feedback.
 
 <Checklist title="Before you go live" items={[

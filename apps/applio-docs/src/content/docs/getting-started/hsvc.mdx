@@ -1,0 +1,154 @@
+---
+title: "HSVC V5 (Harmonic-Spectral VC & TTS)"
+description: "Use HSVC V5 alongside RVC for 48 kHz voice conversion, one-shot cloning, vocal-color transfer, native 9-language TTS, Auto-SR training, and low-latency realtime streaming."
+sidebar:
+  order: 7
+---
+
+import { Steps, Aside, Tabs, TabItem, Comparison, Workflow, Command, Card, CardGrid } from '../../../components/content/index';
+
+**HSVC V5** (Harmonic-Spectral Voice Conversion) is Applio's 48 kHz harmonic-spectral voice conversion and text-to-speech architecture, available alongside **RVC v2** (Applio's default architecture) in both **Applio Desktop** and **Gradio**. Built around a compact **21.8M-parameter** causal harmonic-spectral iSTFT generator and native `spin-v2` linguistic features, HSVC V5 delivers full-band speech and singing, bit-exact digital silence (`-240 dBFS`), a causal 42× broadband noise guard, zero 200 Hz comb buzz, continuous multi-rate training (`16–48 kHz` with **Auto-SR**), and native `80 ms` causal realtime streaming (`~10 ms` compute per chunk on an RTX 3060 Ti).
+
+## One architecture, four workflows
+
+HSVC V5 powers a unified **2×2 synthesis suite** around a single frozen 48 kHz generator:
+
+<CardGrid>
+  <Card title="Trained Voice Conversion" icon="arrow-right">
+    Fine-tune a dedicated 16–48 kHz voice checkpoint from a few minutes of audio in ~13 minutes on an 8 GB consumer GPU.
+  </Card>
+  <Card title="One-Shot VC & Vocal-Color Transfer" icon="arrow-right">
+    Clone any target timbre or steer delivery style (e.g. rap vs. belt) from a 3–10 s reference clip using the 5.1 MiB Reference Encoder sidecar.
+  </Card>
+  <Card title="Native HSVC TTS (Trained Voices)" icon="arrow-right">
+    Synthesize 48 kHz speech across 9 languages directly through any fine-tuned HSVC V5 voice checkpoint or 597 built-in voices—no separate vocoder or internet required.
+  </Card>
+  <Card title="Native HSVC TTS (One-Shot)" icon="arrow-right">
+    Generate 48 kHz multilingual speech in any speaker's voice from a 3–10 s reference clip using the same Reference Encoder sidecar.
+  </Card>
+</CardGrid>
+
+## RVC v2 (Default) vs. HSVC V5
+
+Applio keeps **RVC v2** as the default architecture in Training, Inference, and TTS so existing models, presets, and third-party workflows work unchanged. Choose **HSVC V5** whenever you want 48 kHz causal synthesis, Auto-SR training, One-Shot cloning, or offline multilingual TTS:
+
+<Comparison title="Choosing between RVC v2 and HSVC V5" options={[
+  {
+    name: 'RVC v2 (Default)',
+    description: 'Classic HiFi-GAN / RefineGAN pipeline for broad ecosystem compatibility.',
+    points: [
+      'Default across Applio Desktop, Gradio, and CLI',
+      'Compatible with existing third-party RVC v2 .pth models, indexes, and clients',
+      'Strong speaker similarity on monolingual fine-tunes with high FAISS index rates',
+      'Fixed 24, 32, 40, or 48 kHz pretrained pairs; pairs with Edge TTS',
+    ],
+    href: '/getting-started/training/',
+    action: 'Classic RVC guide',
+  },
+  {
+    name: 'HSVC V5',
+    description: 'Causal 48 kHz harmonic-spectral synthesis + native offline TTS.',
+    points: [
+      '21.8M generator, ~4× faster inference & ~3.4× faster single-speaker fine-tuning (~13 min / 100 epochs)',
+      'Exact -240 dBFS silence floor, causal 42× broadband noise guard, and zero 200 Hz comb buzz',
+      'Continuous Auto-SR bandwidth adaptation (16–48 kHz) from one universal 48 kHz base',
+      'Built-in One-Shot VC, vocal-color transfer, 9-language offline TTS (51.6× RT), and 80 ms causal realtime',
+    ],
+    href: '#train-an-hsvc-v5-model',
+    action: 'Train with HSVC V5',
+  },
+]} />
+
+## Convert audio with HSVC V5
+
+Both **Applio Desktop** and **Gradio** automatically detect HSVC checkpoints when you load an exported `.pth` file—no manual architecture toggle is required for inference.
+
+<Tabs>
+  <TabItem label="Trained HSVC Model">
+
+<Steps>
+
+1. Open **Convert Audio** (or **Inference**) and keep **Voice Mode** on **Trained Model** (default).
+2. Select your fine-tuned HSVC `.pth` model and optional `.index` file.
+3. Leave **Embedder Model** on `spin-v2` (Applio automatically matches the checkpoint's recorded embedder: `spin-v2` for HSVC V5, `contentvec` for legacy HSVC v4).
+4. Set **Pitch extraction** to **`auto`** (RMVPE with SwiftF0 high-register safety) and set **Search Feature Ratio** (`index_rate`) to **`0.30`** for balanced same-language conversion, or **`0.0`** for cross-lingual speech and singing.
+5. Keep **HSVC Auto-Gain** enabled (recommended for consistent output loudness); toggle **HSVC Clarity** if you want extra harmonic crispness on dull inputs.
+6. Upload audio and click **Convert**.
+
+</Steps>
+
+<Aside type="tip">
+  Because `spin-v2` forms tighter phonetic clusters than ContentVec, high index rates (`0.75+`) from a monolingual English index can pull cross-lingual words toward English accents. Use `0.0` for cross-lingual conversion and `0.30` as your everyday default.
+</Aside>
+
+  </TabItem>
+  <TabItem label="One-Shot & Vocal-Color">
+
+<Steps>
+
+1. In **Convert Audio** (Desktop or Gradio), switch **Voice Mode** to **HSVC One-Shot** (Reference Audio).
+2. Upload a clean **3–10 second** reference clip of the target voice (or desired delivery style).
+3. Leave **Voice Model** empty to run zero-shot against `HSVC-Base-48k_v5_21M` (auto-downloaded on first use), or select a fine-tuned HSVC V5 model to steer its vocal color toward the reference clip.
+4. Click **Convert**.
+
+</Steps>
+
+  </TabItem>
+</Tabs>
+
+### CLI examples
+
+<Command shell="bash" command={"# Trained HSVC V5 conversion\npython core.py infer --input-path \"input.wav\" --output-path \"output.wav\" --pth-path \"logs/MyVoice/MyVoice.pth\" --index-path \"logs/MyVoice/MyVoice.index\" --f0-method auto --index-rate 0.3\n\n# Zero-shot One-Shot VC (auto-downloads HSVC V5 base + 5.1 MiB ref encoder)\npython core.py infer --input-path \"input.wav\" --output-path \"oneshot.wav\" --pth-path \"\" --index-path \"\" --hsvc-ref-audio \"target_6s.wav\""} />
+
+## Native 48 kHz Text-to-Speech (HSTTS)
+
+HSVC V5 includes **HSTTS** (`HSTTS-Base-48k_v5_31M`, 30.6M parameters), an offline 9-language flow-matching TTS frontend (Arabic, English, Spanish, Hindi, Portuguese, Russian, Tamil, Turkish, Vietnamese) running at up to **51.6× real-time** with batched CFG and feeding HSVC's frozen decoder directly at 48 kHz—no internet connection and no separate vocoder step.
+
+<Steps>
+
+1. Open **Text to Speech** (Desktop or Gradio). By default **Speech Engine** is **Edge TTS + RVC**; switch it to **Native HSVC** (or **Edge TTS + HSVC** if you want online Edge TTS voices converted through an HSVC checkpoint).
+2. Choose a **Voice Source**:
+   - **Built-in Voices (Default):** pick from 597 built-in V5 speakers filtered by language.
+   - **Custom Model (Trained):** reuse any fine-tuned HSVC V5 `.pth` checkpoint directly for TTS—even cross-lingually (for example, an English fine-tune speaking Spanish).
+   - **One-Shot (Reference Audio):** upload a 3–10 s reference clip to clone timbre and speaking style zero-shot.
+3. Select **Language**, adjust **Sampling Steps** (`12–16` recommended), enter text (or upload a `.txt` script), and click **Convert Speech**.
+
+</Steps>
+
+<Command shell="bash" command={"# Native HSVC TTS reusing a fine-tuned VC checkpoint\npython core.py tts --tts-mode hsvc-native --hstts-voice-source custom --hstts-language es --hstts-steps 16 --pth-path \"logs/MyVoice/MyVoice.pth\" --tts-text \"Hola, prueba nativa a 48 kHz.\" --output-tts-path \"native_tts.wav\"\n\n# Native HSVC One-Shot TTS\npython core.py tts --tts-mode hsvc-native --hstts-voice-source oneshot --hstts-ref-audio \"ref_6s.wav\" --hstts-language en --hstts-steps 12 --tts-text \"Zero-shot 48 kHz synthesis.\" --output-tts-path \"oneshot_tts.wav\""} />
+
+## Train an HSVC V5 model
+
+HSVC V5 introduces **single-pass dataset preparation** and **Auto-SR** bandwidth detection:
+
+<Workflow title="HSVC V5 training pipeline" steps={[
+  { title: 'Auto-SR & Prepare', description: 'Detect true vocal bandwidth (16–48 kHz), slice at natural pauses, calibrate active RMS, and extract spin-v2 + F0 in one pass.' },
+  { title: 'Fine-Tune (100e)', description: 'Adapt the universal 48 kHz V5 base + 12-head SAN discriminator in ~13 minutes on an 8 GB GPU.' },
+  { title: 'Index & Export', description: 'Build a matching spin-v2 FAISS index and reuse the exported .pth for VC, Realtime, and Native TTS.' },
+]} />
+
+<Steps>
+
+1. Open **Training** (Desktop or Gradio). **Architecture** defaults to **RVC**; switch it to **HSVC**.
+2. Keep **Sampling Rate** on **`auto`** (recommended). HSVC's modulation-gated bandwidth detector inspects active voice frames vs. pauses, ignores stationary high-frequency hiss or upsampled container headers, and adapts the universal 48 kHz base natively to the dataset's true rate (`16–48 kHz`, including exact `44.1 kHz`).
+3. Use **Automatic Training** (3-step HSVC pipeline) or **Manual Training** with **HSVC Native Single-Pass** preparation (`active_rms` normalization, `spin-v2` embedder, and optional bad-slice filtering).
+4. Start training (**100 epochs** is the recommended baseline for 5–15 minutes of clean speech or singing; Applio auto-downloads `HSVC-Base-48k_v5_21M.pth` and its 12-head SAN discriminator `HSVC-Base-48k_v5_21M_d.pth` into `models/pretraineds/hsvc/`).
+5. Test the exported `.pth` in **Convert Audio**, **Realtime**, or **Native HSVC TTS**.
+
+</Steps>
+
+<Command shell="bash" command={"# Single-pass preparation with Auto-SR + spin-v2\npython core.py hsvc-prepare --model-name MyVoice --dataset-path \"assets/datasets/MyVoice\" --sample-rate auto --embedder-model spin-v2\n\n# Fine-tune HSVC V5 (100 epochs, Auto-SR)\npython core.py train --architecture HSVC --model-name MyVoice --sample-rate auto --gpu 0 --batch-size 4 --save-every-epoch 20 --total-epoch 100"} />
+
+## Realtime streaming
+
+HSVC V5's 2D spectral blocks use per-frame `CausalFreqGroupNorm`, eliminating future-frame leakage past its 30 ms generator lookahead, and its `StatefulHSVCStreamer` caches causal convolution states across chunks (also accelerating CPU chunk streaming by 3.67×). In the **Realtime** tab (Desktop or Gradio), simply load any HSVC `.pth` model—Applio automatically detects `spin-v2`, applies the causal broadband noise guard, and supports hot-swapping between RVC and HSVC checkpoints at `~10 ms` per `80 ms` chunk on an RTX 3060 Ti.
+
+## Weights, benchmarks, and standalone repos
+
+HSVC is maintained as a standalone MIT-licensed package independent of Applio. Its standalone CLI also exposes advanced zero-retraining inference options including adaptive cosine+voiced FAISS (`--adaptive-index`), zero-shot pitch alignment (`--auto-pitch`), and 6-second / 17 KB test-time timbre adaptation (`--adapt-steps`):
+
+- **Engine & CLI:** [IAHispano/HSVC](https://github.com/IAHispano/HSVC) (`v5.0.0`, `pip install hsvc[train,faiss,tts]`)
+- **Pretrained VC & Reference Encoder:** [IAHispano/HSVC-Base-48k_v5_21M](https://huggingface.co/IAHispano/HSVC-Base-48k_v5_21M)
+- **Pretrained 9-Language TTS:** [IAHispano/HSTTS-Base-48k_v5_31M](https://huggingface.co/IAHispano/HSTTS-Base-48k_v5_31M)
+- **Standalone Vocoder:** [IAHispano/HSVocoder](https://github.com/IAHispano/HSVocoder)
+- **Reproducible 18-System Benchmark:** [IAHispano/vc-benchmark](https://github.com/IAHispano/vc-benchmark)

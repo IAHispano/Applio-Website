@@ -34,7 +34,7 @@ Avoid strong gating, compression, denoising, or reverb removal simply because th
 
 ## Review in Desktop
 
-<Screenshot src={desktop.datasetReview} alt="Desktop Dataset quality review controls with Scan dataset and Detection settings" caption="Select or upload a dataset first, then open Dataset quality review. Scan dataset becomes available when a dataset is selected." interfaceName="Desktop 1.0.7" />
+<Screenshot src={desktop.datasetReview} alt="Desktop Dataset quality review controls with Scan dataset and Detection settings" caption="Select or upload a dataset first, then open Dataset quality review. Scan dataset becomes available when a dataset is selected." interfaceName="Desktop 1.1.1" />
 
 In **Training**, use dataset review to scan recordings and inspect flagged sections. Listen to clips before excluding them. **Prepare training copy** can trim silent edges, balance recording levels, and lower full-scale peaks while keeping the source dataset separate.
 
@@ -42,7 +42,7 @@ Select **Use this dataset for training** when the prepared copy is ready.
 
 ## Export and organize
 
-Use lossless WAV or FLAC where possible. Converting a lossy source into WAV does not restore lost information. Training preprocessing resamples input files to the selected model rate; that rate must match the architecture and pretrainings.
+Use lossless WAV or FLAC where possible. Converting a lossy source into WAV does not restore lost information. Training preprocessing accepts `.wav`, `.mp3`, `.flac`, and `.ogg`, and resamples input files to the selected model rate; that rate must match the architecture and pretrainings.
 
 <FileTree title="Single-speaker dataset" items={[
   {
@@ -86,7 +86,7 @@ For multispeaker training:
   }
 ]} />
 
-Desktop can upload files or use a host-side dataset path. Ensure the selected method preserves speaker folders when needed. Gradio commonly uses folders under `assets/datasets`.
+Desktop can upload files or use a host-side dataset path. Ensure the selected method preserves integer-named speaker folders when needed; Gradio's **Dataset Path** dropdown only lists folders with audio directly, so type the root path of a multispeaker dataset. Gradio commonly uses folders under `assets/datasets`.
 
 <Aside type="tip">
   Hold back a few recordings for evaluation. Use the same held-out clips to compare checkpoints so that training progress is judged on audio the model did not train on.

@@ -36,7 +36,7 @@ Download a build for your operating system from the [official App releases](http
 
 ### Finish engine setup
 
-<Screenshot src={desktop.setup} alt="Desktop setup progress showing Python environment preparation, dependency installation, model assets, and verification" caption="Setup prepares the environment, installs dependencies and assets, and verifies the installation. Keep Applio open while the stages finish." interfaceName="Desktop 1.0.7" />
+<Screenshot src={desktop.setup} alt="Desktop setup progress showing Python environment preparation, dependency installation, model assets, and verification" caption="Setup prepares the environment, installs dependencies and assets, and verifies the installation. Keep Applio open while the stages finish." interfaceName="Desktop 1.1.1" />
 
 <Steps>
 
@@ -70,7 +70,8 @@ If setup is still running, leave it open rather than starting repeated conversio
 | GPU | Setup's detected hardware and engine status. NVIDIA CUDA, supported AMD configurations, and Apple MPS have different requirements. |
 | Memory | Try a short file first. Training and realtime need different amounts of memory and compute. |
 | Disk | Space for the environment, models, datasets, checkpoints, and outputs. |
-| FFmpeg | Setup status, especially if loading or exporting audio fails. |
+| FFmpeg | Setup status, especially if loading or exporting audio fails. On Linux and macOS, install FFmpeg on your `PATH`; the Windows package includes it. |
+| PortAudio | Needed by Gradio's native realtime audio devices on Linux and macOS. |
 | Network | Setup, downloads, and Edge TTS need internet access. Downloaded voice models can be used for local conversion. |
 
 Use the repair workflow before changing PyTorch manually. Old CUDA or HIP/ZLUDA recipes may conflict with the environment chosen by the current app.
@@ -93,6 +94,8 @@ Applio with Gradio runs locally and opens its interface in your browser. On Wind
     **From source**
 
     If you prefer a source checkout, clone or download the repository, run `run-install.bat`, then run `run-applio.bat`.
+
+    On Windows, keep the folder on the system drive outside OneDrive, with no spaces or non-ASCII characters in the path: Gradio's startup check rejects those locations before the interface loads.
   </TabItem>
   <TabItem label="Linux / macOS">
 
@@ -106,11 +109,13 @@ Applio with Gradio runs locally and opens its interface in your browser. On Wind
 
 <Steps>
 
-1. Keep the launch process open and wait for it to print a local browser address.
+1. Keep the launch process open and wait for it to print a local browser address. On first launch, the Gradio app downloads missing prerequisites and pretrained assets, so it needs internet access.
 2. Open the printed address, rather than assuming a fixed port. Check that the interface finishes loading.
 3. Open **Models** and [add a voice model](/getting-started/installing-inference-models/), then [convert a short file](/getting-started/inference/).
 
 </Steps>
+
+Gradio requires checking **I agree to the terms of use** before starting a job; that box is unchecked by default. Desktop shows its terms once on first run.
 
 Closing the launch process stops the local service; an open browser tab does not keep it running. If no address appears, read the terminal error before retrying. If the page opens but a job fails, collect the job error and terminal log.
 

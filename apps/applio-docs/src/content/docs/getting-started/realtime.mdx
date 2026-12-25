@@ -30,16 +30,17 @@ For the first live test, use headphones and a simple local route. Confirm that A
 <Tabs>
   <TabItem label="Desktop">
 
-<Screenshot src={desktop.realtime} alt="Desktop realtime workspace and its configuration panels" caption="Select a model and your audio devices before starting a live session. Device controls stay unavailable until microphone access is granted." interfaceName="Desktop 1.0.7" />
+<Screenshot src={desktop.realtime} alt="Desktop realtime workspace and its configuration panels" caption="Select a model and your audio devices before starting a live session." interfaceName="Desktop 1.1.1" />
 
 <Steps>
 
 1. Finish setup, add a model, and open **Realtime**.
 2. Allow microphone access. Select **Input Device** and **Output Device**; refresh devices if a newly connected device is missing.
 3. Choose your voice model, matching index, and embedder.
-4. Start streaming and wait until the model is ready before speaking.
-5. Enable **Hear myself** if you want local monitoring. Adjust monitor volume.
-6. Stop the session when finished.
+4. Optionally choose **Voice Focus** (c20, c50, or c100) to clean microphone noise locally. Model assets download when enabled, and the option is unavailable on unsupported systems.
+5. Start streaming and wait until the model is ready before speaking.
+6. Enable **Hear myself** if you want local monitoring. Adjust monitor volume.
+7. Stop the session when finished.
 
 </Steps>
 
@@ -59,7 +60,7 @@ Desktop captures and plays audio through its browser audio layer. Device availab
 
 </Steps>
 
-Gradio's native audio-device path uses PortAudio. Its device names and monitor controls can differ from Desktop.
+Gradio's native audio-device path uses PortAudio (install it yourself on Linux and macOS). Its device names and monitor controls can differ from Desktop. Launching `python app.py --client` switches Gradio to browser-side audio over WebSockets, with separate input/output/monitor device selectors instead of the native PortAudio list.
 
   </TabItem>
 </Tabs>
@@ -98,13 +99,16 @@ If Applio monitoring sounds correct but the destination recording does not, trou
 
 | Control | Effect |
 | --- | --- |
-| **Chunk Size** | Smaller chunks can reduce delay but leave less time for processing. Increase it if audio drops or breaks up. |
+| **Chunk Size (ms)** | Smaller chunks can reduce delay but leave less time for processing. Increase it if audio drops or breaks up. |
 | **Auto chunk size** | Lets Desktop choose a block size; use it as a starting point where available. |
-| **Crossfade Overlap Size** | Smooths transitions between blocks. More overlap adds context and work. |
-| **Extra Conversion Size** | Includes past audio as context. Larger values increase memory and processing cost. |
-| **Enable VAD / Silence Threshold** | Controls voice activity handling. A threshold that is too high can cut off quiet speech. |
-| **Input Gain** | Changes the level reaching conversion. Reduce it if the input clips. |
-| **Output Gain / Monitor volume** | Changes playback level; check the destination recording as well as local monitoring. |
+| **Crossfade Overlap Size (s)** | Smooths transitions between blocks. More overlap adds context and work. |
+| **Extra Conversion Size (s)** | Includes past audio as context. Larger values increase memory and processing cost. |
+| **Enable VAD / Silence Threshold (dB)** | Controls voice activity handling. A threshold that is too high can cut off quiet speech. |
+| **Input Gain (%)** | Changes the level reaching conversion. Reduce it if the input clips. |
+| **Output Gain / Monitor volume (%)** | Changes playback level; check the destination recording as well as local monitoring. |
+| **Formant Shifting** | Adds about 64 ms of audio delay while active; timbre 1 is neutral. |
+
+Realtime starts with index ratio **0** instead of file conversion's **0.75**; check it if a model sounds different live.
 
 ### Tune one variable at a time
 
@@ -112,13 +116,13 @@ If Applio monitoring sounds correct but the destination recording does not, trou
 
 1. Keep the model, test phrase, and device route fixed. Use automatic chunk sizing as a starting point where available.
 2. Speak for several seconds and watch the latency/diagnostic readings. Judge stable audio, not just the smallest displayed number.
-3. If audio drops out or delay grows, increase chunk size first and test again. Reduce optional effects or extra context if needed.
+3. If audio drops out or delay grows, increase chunk size first and test again. Reduce extra context if needed.
 4. Once playback is stable, try a smaller chunk size only if you need less delay. Return to the last stable setting if interruptions come back.
 5. Repeat the destination microphone test after changing the route or important audio settings.
 
 </Steps>
 
-Test with normal speech for several seconds after a change. Reduce optional effects and extra context before pushing chunk size lower. The diagnostic and calibration controls in Desktop can help identify unstable buffering.
+Test with normal speech for several seconds after a change. Reduce extra context before pushing chunk size lower. The diagnostic and calibration controls in Desktop can help identify unstable buffering.
 
 The pitch, embedder, retrieval ratio, and protection controls follow the [conversion guide](/getting-started/inference/#understand-the-main-settings). Precision options depend on hardware and decoder support.
 
@@ -126,7 +130,7 @@ The pitch, embedder, retrieval ratio, and protection controls follow the [conver
 
 Desktop's **Passthrough** sends unconverted microphone audio. Configure its hotkey if you need to switch quickly. Tray controls let you manage realtime while the main window is minimized.
 
-Start streaming before starting a recording. Stop recording, then save or download the result. In Gradio, check the recording output path and export format together.
+Start streaming before starting a recording. In Desktop, set the recording path and export format under **Recording & Calibration**; the engine writes the converted stream to that path, and Passthrough does not change it. In Gradio, check the recording output path and export format together, then save or download the result after stopping.
 
 <Aside type="note">
   Realtime shares GPU resources with conversion and training. In Desktop, an active GPU job prevents realtime from starting, and queued GPU jobs wait while realtime owns the GPU. Stop the session before starting other GPU work.
@@ -137,7 +141,7 @@ Start streaming before starting a recording. Stop recording, then save or downlo
 - **No devices:** check microphone permissions and refresh devices.
 - **No output:** check the selected playback device, receiving application, monitor controls, and VAD threshold.
 - **Feedback:** use headphones and remove any route feeding output back into the input.
-- **Dropouts or growing delay:** increase chunk size, reduce extra context and effects, and stop other GPU workloads.
+- **Dropouts or growing delay:** increase chunk size, reduce extra context, and stop other GPU workloads.
 - **Engine disconnect:** inspect realtime logs and setup diagnostics, then restart the session.
 
 See [troubleshooting](/getting-started/report-error/) for reporting a reproducible failure.

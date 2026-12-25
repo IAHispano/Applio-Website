@@ -105,6 +105,26 @@ Applio with Gradio runs locally and opens its interface in your browser. On Wind
   </TabItem>
 </Tabs>
 
+### Apple Silicon Macs
+
+These notes come from a source install on an Apple Silicon Mac (M4, 16 GB, macOS 26.7.3) with Applio at commit `a8e5ad4` (15 Dec 2026), Python 3.12 and PyTorch 2.11.0.
+
+**What `run-install.sh` changes on a Mac.** If Homebrew is missing, the script installs it, which asks for your Mac account password. It then runs `brew install faiss` and `brew install ffmpeg`. The Python packages, including `faiss-cpu` and PyTorch with Apple GPU support, come from `requirements.txt`.
+
+<Aside type="note">
+  If you would rather not install Homebrew, the Python part also works on its own: `uv venv .venv --python 3.12`, `source .venv/bin/activate`, `uv pip install -r requirements.txt`, then `python core.py prerequisites --pretraineds-hifigan --models --exe`. In our test this was enough to preprocess, extract, train, build the index and convert WAV files. We did not test other audio formats without FFmpeg.
+</Aside>
+
+**Disk space.** Allow about 5 GB before datasets: in our test the Python environment used 1.3 GB, the prerequisite models 1.9 GB, and the uv download cache another 1.3 GB (safe to delete after installing). Training checkpoints add about 1.3 GB per model with the default HiFi-GAN pretrained files.
+
+**Train on the Apple GPU.** In **Train**, choose **0: Apple Silicon GPU (MPS)** as the GPU. Extraction then reports `on mps`. In our test, 20 short clips (about 2 minutes of speech) at 40 kHz with batch size 8 trained at about 15 seconds per epoch; a 6-second conversion took about 11 seconds including model loading.
+
+A warning that constant padding "is not currently supported natively" on MPS is a speed note, not an error; training continues.
+
+**Memory.** `run-applio.sh` sets `PYTORCH_MPS_HIGH_WATERMARK_RATIO=0.0`, which removes PyTorch's limit on Apple GPU memory. If a long training run makes the Mac slow or fills swap, close other apps or lower the batch size.
+
+**Harmless message.** `An error occurred connecting to Discord` only means the Discord app is not running; the interface still starts.
+
 ### Confirm Gradio is running
 
 <Steps>

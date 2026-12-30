@@ -17,7 +17,9 @@ Use a compatible G/D pair. The trained generator is exported into an inference m
 
 ## Match the training configuration
 
-Check the publisher's architecture, sample rate, pitch-guidance configuration, and other compatibility requirements. A 48 kHz pretrained pair cannot simply be selected for a 40 kHz experiment. Applio-specific vocoders may need their own pretrainings.
+Check the publisher's architecture, sample rate, pitch-guidance configuration, and other compatibility requirements. For RVC, a 48 kHz pretrained pair cannot be selected for a 40 kHz experiment, and Applio-specific vocoders require matching pretrainings.
+
+For **HSVC V5**, Applio automatically downloads the universal 48 kHz base (`HSVC-Base-48k_v5_21M.pth` and its 12-head SAN discriminator `HSVC-Base-48k_v5_21M_d.pth`) into `models/pretraineds/hsvc/` and adapts it across 16–48 kHz via **Auto-SR**.
 
 ## Download and select a pair
 

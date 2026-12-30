@@ -11,7 +11,7 @@ import { desktop, gradio } from '../../../../../../shared/screenshots';
 Training learns a voice from recordings. Dataset quality, coverage, and compatible settings matter more than simply increasing epochs.
 
 <Aside type="tip">
-  **RVC** is the default training architecture. To train with **HSVC V5** instead, switch **Architecture** to **HSVC** (available in both Desktop and Gradio) and use **Auto-SR** (`--sample-rate auto`) with **HSVC Native Single-Pass** preparation and `spin-v2` (~13 minutes for 100 epochs on an 8 GB GPU). See the [HSVC V5 training guide](/getting-started/hsvc/#train-an-hsvc-v5-model).
+  **RVC** is the default training architecture. To train with **HSVC V5** (research preview) instead, switch **Architecture** to **HSVC** in Desktop or Gradio and use **Auto-SR** (`--sample-rate auto`), **HSVC Native Single-Pass** preparation (`hspe` pitch + `spin-v2`), and automatic embedded indexing (~13 minutes for 100 epochs on an 8 GB GPU). See the [HSVC V5 training guide](/getting-started/hsvc/#train-an-hsvc-v5-model).
 </Aside>
 
 ## Plan a first training run
@@ -76,11 +76,13 @@ A scan is a starting point for listening. Reducing peaks cannot recover audio al
 
 | Setting | How to choose |
 | --- | --- |
-| **Architecture** | **RVC** (default) for classic HiFi-GAN / RefineGAN models, or **HSVC** for HSVC V5 causal 48 kHz models with Auto-SR and Native TTS reuse. |
+| **Architecture** | **RVC** (default) for classic HiFi-GAN / RefineGAN models, or **HSVC** (research preview) for HSVC V5 causal 48 kHz models with Auto-SR, embedded indexes, and Native TTS reuse. |
 | **Model Name** | A distinct experiment name. Reusing a name can reuse existing training artifacts. |
 | **Sampling Rate** | Match the architecture, vocoder, and G/D pretrainings. RVC HiFi-GAN offers 32, 40, and 48 kHz; RefineGAN offers 24 or 32 kHz; HSVC V5 defaults to **`auto`** (Auto-SR 16–48 kHz, or any explicit rate from 16 to 48 kHz). |
 | **Vocoder** | For RVC: HiFi-GAN (default), MRF HiFi-GAN, or RefineGAN. For HSVC: fixed to the HSVC V5 harmonic-spectral iSTFT decoder. Applio-specific architectures may not load in third-party RVC clients. |
-| **Embedder** | Record the exact choice and custom path. Use it again during inference. |
+| **Pitch extraction** | Defaults to **`hspe`** for both RVC feature extraction (`hspe`, `hspe-fast`, `rmvpe`, `fcpe`, `swift`, `crepe`) and HSVC single-pass preparation (`hspe`, `hspe_fast`, `rmvpe`, `rmvpe_high`, `swiftf0`, `hybrid`). |
+| **Embedder** | Record the exact choice and custom path (`contentvec` default for RVC; `spin-v2` default for HSVC V5). Use it again during inference. |
+| **Precision** | Configured globally in **Settings → Audio engine → Precision** (`fp32`, `fp16`, `bf16`) and forwarded to both RVC and HSVC training (AMD ROCm automatically uses safe FP32 defaults in HSVC). |
 | **Pretrained G/D** | Use a compatible pair matching the architecture, sample rate, and pitch configuration. |
 | **Batch Size** | Choose a value that fits available VRAM. Reduce it if training runs out of memory. |
 | **Total Epoch** | A stopping target, not a quality guarantee. Compare held-out conversions at saved checkpoints. |
@@ -118,7 +120,7 @@ Preprocessing resamples recordings to the training rate; input files do not all 
 3. Review epochs, batch size, and advanced options.
 4. Select **Start Automatic Training** once and follow its job console. Keep the app open while the pipeline is working.
 5. Check which stage is running. Preprocessing and extraction must finish before training can use their outputs.
-6. When the pipeline finishes, inspect the reported artifacts. If index generation was set to **Skip**, there will not be a new retrieval index from that run.
+6. When the pipeline finishes, inspect the reported artifacts. For RVC, setting index generation to **Skip** means no external FAISS `.index` is created. For HSVC, Applio skips external FAISS index generation automatically because fine-tuned checkpoints pack their ~3 MB INT8 retrieval index inside the `.pth` file.
 7. Continue with [the first inference test](#test-your-first-export) before deciding whether to train longer.
 
 </Steps>
@@ -132,7 +134,7 @@ Choose **Manual Training Setup** to run the stages separately:
 1. Open **Preprocess Dataset** and use **Run Preprocess**. Confirm the dataset path and sampling rate, then wait for successful completion.
 2. Open **Extract Features** and use **Run Extraction** with the intended pitch method and embedder. Wait for the extraction job to finish.
 3. Open **Model Training** and use **Start Training** after reviewing the compatible G/D pair, batch size, epochs, and save settings.
-4. Use **Generate Index** when you want retrieval data for this experiment. Keep the index with the inference model from that experiment. Index generation skips when an index already exists; remove it before regenerating from updated features.
+4. For RVC experiments, use **Generate Index** when you want an external FAISS retrieval file and keep it alongside the inference `.pth` (index generation skips when an index already exists; remove it before regenerating from updated features). Fine-tuned HSVC checkpoints embed their index inside the `.pth` automatically and don't require this step.
 
 </Steps>
 
@@ -175,7 +177,7 @@ For memory errors, reduce batch size, disable dataset caching in GPU, or try che
 
 ## Export your model
 
-Desktop provides **Models**, under **Export**; Gradio has export controls in its training workflow. Export the inference `.pth` and its matching `.index` if generated.
+Desktop provides **Voices** (Models), under **Export**; Gradio has export controls in its training workflow. For RVC, keep both the inference `.pth` and its matching `.index` if generated; for fine-tuned HSVC V5 models, the exported `.pth` already carries its embedded retrieval index.
 
 Keep `G_*.pth` and `D_*.pth` training checkpoints if you want to resume. A small inference export does not contain the full state needed for continuation.
 

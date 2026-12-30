@@ -1,6 +1,6 @@
 ---
 title: "Meet Applio Desktop"
-description: "Find your way around the desktop app, follow jobs, manage settings, and share a session with Bridge Mode."
+description: "Find your way around Applio Desktop, switch navigation layouts, follow jobs, configure settings and update channels, and share a session with Bridge Mode."
 sidebar:
   order: 2
 ---
@@ -8,94 +8,94 @@ sidebar:
 import { Steps, Aside, Tabs, TabItem, Screenshot } from '../../../components/content/index';
 import { desktop } from '../../../../../../shared/screenshots';
 
-Applio Desktop brings the Applio engine into a desktop application for Windows, macOS, and Linux. Start with [installation](/getting-started/installation/), then add a model and convert a short recording.
+Applio Desktop wraps the Applio engine (both classic **RVC** and **HSVC V5** in research preview) in a native Tauri application for Windows, macOS, and Linux. Start with [installation](/getting-started/installation/), add a voice model, and run a short test conversion.
 
 ## Find the right workspace
 
+Desktop v1.2.0 uses a compact **Top bar** navigation layout by default, grouped into **Studio**, **Tools**, and **Models & Training**, with utility icons for **Job history**, **Settings**, and **Report a Bug**. If you prefer the classic vertical rail, switch **Navigation layout** to **Sidebar** under **Settings → Appearance**.
+
 <Tabs>
   <TabItem label="Conversion">
-    <Screenshot src={desktop.conversion} alt="Desktop conversion workspace showing the sidebar and three numbered setup panels" caption="Use the grouped sidebar to switch workspaces. Each task keeps its controls together in numbered panels." interfaceName="Desktop 1.1.1" />
+    <Screenshot src={desktop.conversion} alt="Desktop conversion workspace showing the navigation and three numbered setup panels" caption="Switch workspaces from the top bar or sidebar. Each workflow groups its controls into numbered panels." interfaceName="Desktop 1.1.1" />
   </TabItem>
   <TabItem label="Training">
-    <Screenshot src={desktop.training} alt="Desktop Training workspace with model, compute, and dataset settings" caption="Training starts with the experiment and dataset before automatic or manual processing." interfaceName="Desktop 1.1.1" />
+    <Screenshot src={desktop.training} alt="Desktop Training workspace with model, compute, and dataset settings" caption="Training starts with the experiment, architecture (RVC or HSVC), compute settings, and dataset before automatic or manual processing." interfaceName="Desktop 1.1.1" />
   </TabItem>
   <TabItem label="Audio Separator">
-    <Screenshot src={desktop.separator} alt="Desktop Audio Separator workspace" caption="Audio tools have their own workspace; separation weights are managed separately from voice models." interfaceName="Desktop 1.1.1" />
+    <Screenshot src={desktop.separator} alt="Desktop Audio Separator workspace" caption="Audio separation has its own workspace; separation weights are managed separately from voice models." interfaceName="Desktop 1.1.1" />
   </TabItem>
 </Tabs>
 
-| Sidebar page | Use it to |
-| --- | --- |
-| **Home** | Check system status and open common workflows |
-| **Convert Audio** | Convert one recording or a batch |
-| **Realtime** | Convert microphone audio, monitor it, and record a session |
-| **Text to Speech** | Generate speech and convert it with a voice model |
-| **Models** | Browse, download, upload, inspect, and export models |
-| **Training** | Review datasets and run automatic or manual training |
-| **Voice Blender** | Combine compatible model weights |
-| **TensorBoard** | Inspect training metrics |
-| **Audio Tools** | Analyze audio and extract pitch curves |
-| **Audio Separator** | Separate vocals, instrumental audio, or other supported stems |
-| **Job history** | Review progress, logs, errors, and outputs |
-| **Settings** | Change preferences, storage, engine options, and updates |
-| **Report a Bug** | Gather diagnostics for a reproducible issue |
+| Workspace | Group | Use it to |
+| --- | --- | --- |
+| **Convert Audio** | Studio | Convert one recording or a batch (RVC, HSVC trained, or HSVC One-Shot) |
+| **Realtime** | Studio | Convert microphone audio live, monitor it, and record a session |
+| **Text to Speech** | Studio | Generate speech with Edge TTS + RVC, Edge TTS + HSVC, or offline Native HSVC |
+| **Audio Separator** | Tools | Separate vocals, instrumental audio, or other supported stems |
+| **Audio Tools** | Tools | Analyze audio waveforms/spectra and extract F0 pitch curves |
+| **Voices** (Models) | Models & Training | Browse, download, upload, inspect (including HSVC embedded indexes), export, and open **Voice Blender** |
+| **Training** | Models & Training | Review datasets, run automatic or manual RVC/HSVC training, and open **TensorBoard** |
+| **Job history** | Utility bar | Review progress, logs, errors, and generated outputs |
+| **Settings** | Utility bar | Configure preferences, appearance, audio engine, storage, Bridge Mode, API/privacy, and updates |
+| **Report a Bug** | Settings / Help | Copy system diagnostics and optionally record a reproducible issue |
 
-Labels may be translated when you select another interface language.
+Labels follow your chosen interface language across all 15 supported locales.
 
 ## Follow a job
 
-Conversion, training, downloads, and setup can take time. A job shows its status, stage, and logs; open **Job history** to inspect it.
+Conversion, training, downloads, and setup run as tracked jobs. Open **Job history** to check a job's status, current stage, logs, and outputs.
 
 - **Queued:** waiting for a resource such as the GPU.
-- **Running:** processing has started.
-- **Done:** the job completed and its output is available.
-- **Error:** read the message and logs. Stopped and interrupted jobs also appear here.
+- **Running:** processing is active.
+- **Done:** processing finished and outputs are ready.
+- **Error:** inspect the message and logs. Stopped and interrupted jobs also appear here.
 
-Navigation does not stop an active job. Use its stop control to cancel it. Closing or restarting the app interrupts active processing; job history can preserve the record, but it does not automatically resume the work.
+Navigating between pages does not stop an active job; use its stop button to cancel it. Closing or restarting the app interrupts active processing, and while job history keeps the record, it does not resume the run automatically.
 
 <Aside type="note">
-  Realtime and other GPU work share the same hardware. Stop realtime before starting a GPU job. If training is already running, finish or stop it before starting realtime.
+  Realtime and other GPU work share the same hardware. Stop realtime before starting a GPU job, and finish or stop active training before starting realtime.
 </Aside>
 
-## Settings and outputs
+## Settings and update channels
 
-<Screenshot src={desktop.appearance} alt="Desktop Settings with Appearance selected and theme and interface font controls visible" caption="Open Settings, then Appearance to choose a theme or interface font. These choices change the interface, not the voice processing." interfaceName="Desktop 1.1.1" />
+<Screenshot src={desktop.appearance} alt="Desktop Settings with Appearance selected and theme and interface font controls visible" caption="Open Settings, then Appearance to choose a theme, interface font, or navigation layout (Top bar or Sidebar)." interfaceName="Desktop 1.1.1" />
 
 Conversion settings are saved per selected model. Check them when switching voices, especially pitch, embedder, and index ratio.
 
-In **Settings**, you can change language and appearance, inspect engine status, check for updates, and manage storage:
+In **Settings**, options are organized into eight sections:
 
 | Settings section | What it controls |
 | --- | --- |
-| **Preferences** | Interface language, model/index search boxes, and Discord Rich Presence |
-| **Appearance** | Themes, colors, and interface font |
-| **Audio engine** | Training compute precision and high-register pitch detection |
-| **Storage** | **Training Data Folder** for models and training runs, plus **Disk & Cache Storage** to inspect and clean temporary uploads and outputs |
-| **Updates**, **Application** | Version updates, and restarting or quitting |
+| **Preferences** | Interface language (15 locales), model/index search filter box, and Discord Rich Presence |
+| **Appearance** | Themes, custom palettes, interface font, and **Navigation layout** (Top bar vs. Sidebar) |
+| **Audio engine** | Default Model Author metadata, training compute precision (`fp32`, `fp16`, `bf16`, forwarded to both RVC and HSVC), and RMVPE High Register settings |
+| **Storage** | **Training Data Folder** for models and training runs, plus **Disk & Cache Storage** to inspect and clear temporary uploads and outputs |
+| **Bridge Mode** | Start/stop remote browser access over a tunnel and manage paired devices |
+| **API & Privacy** | Shortcuts to **API & Workflows**, **Your data & privacy**, **System Diagnostics**, and **Report a Bug** |
+| **Updates** | Check for official releases, or opt into **Experimental updates** (`exp/*` preview channels) to test upcoming builds and switch back to stable at any time |
+| **Application** | Restart the backend API or quit Applio |
 
-**Bridge Mode**, **API & Workflows**, and **Your data & privacy** have their own sidebar pages.
+Changing the **Training Data Folder** requires a restart so Applio can move existing files safely. See [storage and migration](/guides/moving-to-desktop/).
 
-Changing the **Training Data Folder** requires a restart to move files. See [storage and migration](/guides/moving-to-desktop/).
-
-Download or copy results you want to keep. Temporary output and upload files can be cleaned up by the app.
+Download or copy outputs you want to keep; temporary upload and output folders can be cleaned up by the app.
 
 ## Tray and realtime controls
 
-The desktop tray provides shortcuts to workspaces and realtime controls. A minimized window can keep an active realtime session running. Use **Passthrough** to switch to unconverted microphone audio when needed; the realtime page also offers a configurable hotkey.
+The system tray gives quick shortcuts to workspaces, data folders, and realtime controls. Minimizing the window keeps an active realtime session running. Use **Passthrough** to send unconverted microphone audio when needed, or bind a hotkey on the **Realtime** page.
 
 ## Bridge Mode
 
-Bridge Mode lets another browser access your running desktop session through an internet tunnel. Processing stays on the computer hosting Applio.
+Bridge Mode lets another browser reach your running Desktop session through a Cloudflare HTTPS tunnel while all audio processing stays on your host machine.
 
 <Steps>
 
-1. Open the **Bridge Mode** controls and start sharing.
-2. Copy the invitation or use its QR code on the other device.
-3. Review and approve the device's pairing request in the desktop app.
+1. Open **Settings → Bridge Mode** and start sharing.
+2. Copy the invitation link or scan its QR code on the second device.
+3. Approve the device's pairing request inside Applio Desktop.
 4. Revoke a device when it no longer needs access, or stop sharing to close the tunnel.
 
 </Steps>
 
-Keep the host app open and connected. Invitations expire; generate a new invitation when necessary. Approve only devices you intend to give access to your workspace. Bridge Mode is separate from Gradio's public share link.
+Keep the host app open and connected. Invitations expire, so generate a fresh one whenever needed, and approve only devices you control. Bridge Mode is separate from Gradio's `--share` link.
 
-For an existing Gradio installation, use [moving to Desktop](/guides/moving-to-desktop/).
+For an existing Gradio installation, follow [moving to Desktop](/guides/moving-to-desktop/).

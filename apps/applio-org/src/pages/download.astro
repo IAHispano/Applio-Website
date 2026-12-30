@@ -357,7 +357,7 @@ const staticDownloads = {
           <div class="space-y-1.5">
             <p class="font-medium text-white">First time launching on macOS?</p>
             <p class="text-neutral-400 text-xs leading-relaxed">
-              The application is not Apple-notarized yet. If macOS reports Applio is <span class="text-neutral-200">"damaged"</span>, open Terminal and run:
+              macOS builds are ad-hoc signed rather than Apple-notarized. After attempting to open Applio, go to <span class="text-neutral-200">System Settings &rarr; Privacy &amp; Security &rarr; Open Anyway</span>. If macOS still reports it as <span class="text-neutral-200">"damaged"</span>, run:
             </p>
             <div class="flex items-center gap-2 mt-2">
               <code class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-emerald-400 font-mono text-xs select-all">
@@ -451,7 +451,7 @@ const staticDownloads = {
           <div class="w-full relative mb-5">
             <pre class="bg-black/40 border border-white/10 rounded-xl p-3 text-[11px] font-mono text-neutral-300 overflow-x-auto leading-relaxed text-left">git clone https://github.com/IAHispano/Applio.git
 cd Applio
-run-install.bat # or ./run-install.sh</pre>
+run-applio.bat # or ./run-applio.sh</pre>
             <button
               id="copy-git-btn"
               type="button"
@@ -841,7 +841,7 @@ run-install.bat # or ./run-install.sh</pre>
     copyGitBtn?.addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText(
-          "git clone https://github.com/IAHispano/Applio.git\ncd Applio\nrun-install.bat"
+          "git clone https://github.com/IAHispano/Applio.git\ncd Applio\nrun-applio.bat"
         );
         copyGitBtn.textContent = "Copied!";
         setTimeout(() => {

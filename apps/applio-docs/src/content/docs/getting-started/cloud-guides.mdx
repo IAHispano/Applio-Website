@@ -7,7 +7,7 @@ sidebar:
 
 import { Steps, Aside } from '../../../components/content/index';
 
-Cloud workflows run the Python engine on remote hardware. They do not install the Electron desktop window in a notebook. A path in a cloud interface refers to the remote machine, not your local computer.
+Cloud workflows run the Python engine on remote hardware. They do not install the desktop application window in a notebook. A path in a cloud interface refers to the remote machine, not your local computer.
 
 ## Google Colab
 
@@ -46,4 +46,4 @@ A disconnected browser does not prove the remote process has stopped. Check the 
 
 ## Bring results back to Desktop
 
-Download the exported `.pth` and matching `.index`, then [upload them in Desktop](/getting-started/installing-inference-models/). Copy full experiments separately if you want to continue training locally. Performance and package support can differ between cloud and local hardware.
+Download the exported `.pth` and matching `.index` (or just the self-contained `.pth` for fine-tuned HSVC V5 checkpoints), then [upload them in Desktop](/getting-started/installing-inference-models/). Copy full experiments separately if you want to continue training locally. Performance and package support can differ between cloud and local hardware.

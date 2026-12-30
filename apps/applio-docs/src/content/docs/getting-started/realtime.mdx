@@ -11,7 +11,7 @@ import { desktop, gradio } from '../../../../../../shared/screenshots';
 Realtime converts microphone audio in small blocks. Its latency includes capture, processing, buffering, and playback. A GPU that can convert files may still be too slow for your chosen realtime settings.
 
 <Aside type="tip">
-  Realtime supports both **RVC** (default) and **HSVC V5** checkpoints automatically—load any HSVC `.pth` model for causal `80 ms` streaming with automatic `spin-v2` detection, and switch freely between RVC and HSVC models. See [HSVC V5 realtime streaming](/getting-started/hsvc/#realtime-streaming).
+  Realtime detects both **RVC** (default) and **HSVC V5** (research preview) checkpoints automatically. Load any HSVC `.pth` model for causal `80 ms` streaming with automatic `spin-v2` detection and native embedded index support, and switch freely between RVC and HSVC models. See [HSVC V5 realtime streaming](/getting-started/hsvc/#realtime-streaming).
 </Aside>
 
 Use headphones while monitoring to prevent feedback.
@@ -110,9 +110,10 @@ If Applio monitoring sounds correct but the destination recording does not, trou
 | **Enable VAD / Silence Threshold (dB)** | Controls voice activity handling. A threshold that is too high can cut off quiet speech. |
 | **Input Gain (%)** | Changes the level reaching conversion. Reduce it if the input clips. |
 | **Output Gain / Monitor volume (%)** | Changes playback level; check the destination recording as well as local monitoring. |
+| **Pitch extraction algorithm** | Defaults to **`hspe-fast`** (causal 40 ms lookahead 100 Hz ONNX) for low-latency live conversion; also supports `hspe`, `rmvpe`, `fcpe`, `swift`, and `crepe`. |
 | **Formant Shifting** | Adds about 64 ms of audio delay while active; timbre 1 is neutral. |
 
-Realtime starts with index ratio **0** instead of file conversion's **0.75**; check it if a model sounds different live.
+Realtime starts with index ratio **0** instead of file conversion's **0.75**; check it if a model sounds different live (fine-tuned HSVC checkpoints use their embedded index automatically when the ratio is above 0).
 
 ### Tune one variable at a time
 

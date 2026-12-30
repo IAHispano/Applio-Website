@@ -7,7 +7,7 @@ sidebar:
 
 import { Workflow, SvgDiagram } from '../../../components/content/index';
 
-Applio supports two voice conversion engines: classic **retrieval-based voice conversion (RVC)** (the default architecture across training, inference, and TTS) and **HSVC V5** (causal 48 kHz harmonic-spectral synthesis with built-in One-Shot VC, Auto-SR, and offline 9-language TTS). In both architectures, a recording supplies the content and performance while a neural generator synthesizes it with another voice's characteristics, with optional FAISS retrieval reinforcing target timbre. See the [HSVC V5 guide](/getting-started/hsvc/) for HSVC-specific workflows.
+Applio supports two voice conversion engines: classic **retrieval-based voice conversion (RVC)** (the default architecture across training, inference, and TTS) and **HSVC V5** in research preview (causal 48 kHz harmonic-spectral synthesis with native embedded indexes, built-in One-Shot VC, Auto-SR, and offline 9-language TTS). In both architectures, a recording supplies the content and performance while a neural generator synthesizes it with another voice's characteristics, with optional feature retrieval reinforcing target timbre. See the [HSVC V5 guide](/getting-started/hsvc/) for HSVC-specific workflows.
 
 ## File-conversion pipeline
 
@@ -39,11 +39,13 @@ For models with pitch guidance, a predictor extracts F0. The engine scales that 
 
 Positive values raise pitch; negative values lower it. Autotune modifies the extracted pitch before synthesis. Proposed pitch can add a calculated offset toward a configured target.
 
-Available predictors vary by interface and release. Current Desktop and Gradio conversion controls expose RMVPE (default), Auto (RMVPE + SwiftF0 high-register safety), FCPE, CREPE, and Swift.
+Available predictors vary by interface and release. Current Desktop v1.2.0 and Gradio 3.8.0 workflows default to **HSPE** (`hspe`, 100 Hz ONNX) for offline conversion and training and **HSPE-Fast** (`hspe-fast`, causal 40 ms lookahead) for realtime, alongside `auto` (RMVPE + SwiftF0 high-register safety), `rmvpe`, `fcpe`, `crepe`, and `swift`.
 
 ### Retrieval
 
-Training feature vectors are stored in a **FAISS index**. The file pipeline searches for eight nearest neighbors and constructs a retrieved feature representation using distance-based weights.
+For **RVC**, training feature vectors are stored in an external **FAISS `.index`** file. The file pipeline searches for eight nearest neighbors and constructs a retrieved feature representation using distance-based weights. KMeans can reduce the feature set before building the FAISS index; the resulting `.index` is still a FAISS index.
+
+For **HSVC V5**, fine-tuned checkpoints embed a compact **~3 MB INT8 pure-tensor feature index** directly inside the `.pth` file (no separate `.index` file or `faiss-cpu` runtime needed) and apply adaptive cosine, norm-preserving, voiced-gated retrieval. Selecting an external `.index` overrides the embedded index when needed.
 
 **Search Feature Ratio** controls blending:
 
@@ -58,9 +60,7 @@ Training feature vectors are stored in a **FAISS index**. The file pipeline sear
   { from: 'blend', to: 'output' },
 ]} />
 
-It does not change the neighbor count. Retrieval is skipped when no usable index is selected or its influence is zero.
-
-KMeans can reduce the feature set before the engine builds the FAISS index. The resulting `.index` is still a FAISS index.
+It does not change the neighbor count. Retrieval is skipped when no usable index (external or embedded) is available or its ratio is zero.
 
 ### Synthesis and protection
 
@@ -86,10 +86,10 @@ The engine includes distributed training support. Whether a configuration can us
 
 | Artifact | Contents and purpose |
 | --- | --- |
-| Exported inference `.pth` | Generator weights, model configuration, and available metadata such as rate, F0 flag, embedder, vocoder, epoch, and speaker count |
+| Exported inference `.pth` | Generator weights, model configuration, metadata (architecture, rate, F0 flag, embedder, vocoder, epoch, speaker count), and an embedded ~3 MB INT8 feature index on fine-tuned HSVC V5 exports |
 | Training G checkpoint | Generator training state used for continuation or initialization |
 | Training D checkpoint | Discriminator training state |
-| `.index` | FAISS retrieval data built from extracted features |
+| `.index` | External FAISS retrieval data built from extracted features (used by RVC; optional override for HSVC) |
 | Experiment folder | Configuration, extracted data, checkpoints, event logs, and exports |
 
 The file extension does not identify the checkpoint schema. An inference export cannot replace the complete experiment for resuming training. Standard RVC clients may not support Applio-specific architectures.

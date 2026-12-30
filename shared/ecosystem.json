@@ -45,6 +45,7 @@
 		"desktop": "/getting-started/desktop/",
 		"installation": "/getting-started/installation/",
 		"inference": "/getting-started/inference/",
+		"hsvc": "/getting-started/hsvc/",
 		"training": "/getting-started/training/",
 		"tts": "/getting-started/tts/",
 		"blender": "/getting-started/voice-blender/",

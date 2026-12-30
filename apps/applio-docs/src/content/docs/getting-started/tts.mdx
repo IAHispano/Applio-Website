@@ -8,7 +8,7 @@ sidebar:
 import { Steps, Aside, Tabs, TabItem, Screenshot, Checklist, Workflow } from '../../../components/content/index';
 import { desktop, gradio } from '../../../../../../shared/screenshots';
 
-Applio supports three **Speech Engine** modes in both Desktop and Gradio: **Edge TTS + RVC** (default, online Microsoft voices converted through an RVC model), **Edge TTS + HSVC** (online Edge TTS voices converted through an HSVC model), and **Native HSVC** (offline 48 kHz 9-language flow-matching synthesis powered by `HSTTS-Base-48k_v5_31M`, reusing any trained HSVC voice checkpoint, 597 built-in voices, or a 3–10 s One-Shot reference clip). For offline Native HSVC TTS and One-Shot TTS walkthroughs, see the [HSVC V5 guide](/getting-started/hsvc/#native-48-khz-text-to-speech-hstts).
+Applio supports three **Speech Engine** modes in both Desktop and Gradio: **Edge TTS + RVC** (default, online Microsoft voices converted through an RVC model), **Edge TTS + HSVC** (online Edge TTS voices converted through an HSVC model), and **Native HSVC** (part of the HSVC V5 research preview: offline 48 kHz 9-language flow-matching synthesis powered by `HSTTS-Base-48k_v5_31M`, reusing any trained HSVC voice checkpoint, 597 built-in voices, or a 3–10 s One-Shot reference clip). For offline Native HSVC TTS and One-Shot TTS walkthroughs, see the [HSVC V5 guide](/getting-started/hsvc/#native-48-khz-text-to-speech-hstts).
 
 <Workflow title="From text to the converted voice" steps={[
   { title: 'Text', description: 'Start with a short sentence in the language you want to speak.' },
@@ -22,7 +22,7 @@ Applio supports three **Speech Engine** modes in both Desktop and Gradio: **Edge
 <Checklist title="Ready to generate speech" items={[
   'Engine setup is complete and a compatible inference model is available.',
   'I know the model embedder and have its matching index if supplied.',
-  'The engine can reach the online speech service.',
+  'The engine can reach the online speech service (only required for Edge TTS modes; Native HSVC runs offline).',
   'I have a short sentence to test before using a long script.',
 ]} />
 
@@ -38,7 +38,7 @@ If you have not used the model yet, [test it with a recording](/getting-started/
 
 1. Open **Text to Speech**. Keep **Speech Engine** on **Edge TTS + RVC** (default) for classic RVC voices, or switch to **Edge TTS + HSVC** or **Native HSVC** for HSVC workflows. Choose **Write text** for a first test and enter one or two sentences. Use **Upload file** when you are ready to supply a `.txt` script.
 2. Choose a voice under **TTS Voices** that matches the language of the text. Start with a neutral speed and leave **Audio cleanup** off.
-3. Select the inference voice model, its matching index if available, and its training embedder. Check any saved model settings before starting.
+3. Select the inference voice model, its matching index if available (fine-tuned HSVC checkpoints pack their index inside the `.pth` automatically), and its training embedder. Pitch extraction defaults to **`hspe`**. Check any saved model settings before starting.
 4. Select **Convert Speech** once. Follow the job while speech synthesis and voice conversion run.
 5. When the result appears, play the returned audio and download the version you want to keep.
 

@@ -22,9 +22,9 @@ Open setup, read the failed checks, and run **Install / Repair** in Desktop.
 Applio could not connect to Discord Rich Presence. This optional integration does not affect the interface, which still starts.
 
   </Accordion>
-  <Accordion title="Package or GPU error">
+  <Accordion title="Package, GPU, or AMD ROCm error">
 
-Capture the detected hardware and PyTorch/runtime error. Repair through your interface's installer before following older package recipes.
+Capture the detected hardware and PyTorch/runtime error. Run **Install / Repair** in Desktop before applying manual package recipes (Desktop verifies native AMD ROCm PyTorch installs automatically). For HSVC on AMD ROCm or ZLUDA, check the `[HSVC] Runtime:` line at the top of the training log and leave **Settings → Audio engine → Precision** on `fp32` if mixed precision fails.
 
   </Accordion>
   <Accordion title="Model missing">
@@ -39,7 +39,7 @@ Inspect its architecture, sample rate, embedder, and file format. A D checkpoint
   </Accordion>
   <Accordion title="Index error">
 
-Try conversion without the index, then verify the matching index. Regenerate only if you have the experiment's extracted features, and remove the existing index file first: generation skips when one is already present.
+Try conversion without the index, then verify the matching index. Fine-tuned HSVC V5 checkpoints pack an embedded index inside the `.pth` file and do not require an external `.index`. For RVC, regenerate only if you have the experiment's extracted features, and remove the existing index file first: generation skips when one is already present.
 
   </Accordion>
   <Accordion title="Out of GPU memory">
@@ -114,6 +114,7 @@ These examples use hyphenated Click commands and flags. See [CLI reference](/ref
 | --- | --- |
 | Desktop interface, setup, tray, or App workflow | [Applio-App issues](https://github.com/IAHispano/Applio-App/issues) |
 | Gradio or standalone Python workflow | [Applio issues](https://github.com/IAHispano/Applio/issues) |
+| HSVC V5 engine, training, One-Shot, or HSTTS (Research Preview) | [HSVC issues](https://github.com/IAHispano/HSVC/issues) (or `#hsvc-feedback` on Discord) |
 | Documentation or public website | [Applio-Website issues](https://github.com/IAHispano/Applio-Website/issues) |
 
 If unsure which layer failed, state your interface and include diagnostics. Redact private paths, tokens, and personal recordings before posting a public report. Community help is also available on [Discord](https://discord.gg/wY7gmqTyEV).

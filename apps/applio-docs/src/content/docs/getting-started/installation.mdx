@@ -27,10 +27,10 @@ Download a build for your operating system from the [official App releases](http
     Run the Windows setup executable as your normal user. Choose a folder you can write to: the packaged Windows app stores its runtime and user data in a `data` folder beside the executable.
   </TabItem>
   <TabItem label="macOS">
-    Choose **arm64** for Apple Silicon or **x64** for Intel. Open the disk image and install the app. Consult the release notes if macOS blocks it from opening.
+    Choose **arm64** for Apple Silicon or **x64** for Intel, then open the disk image (`.dmg`) or portable `.zip` and drag Applio to **Applications**. macOS builds are ad-hoc signed rather than Apple-notarized: after trying to open Applio once, go to **System Settings → Privacy & Security → Open Anyway**. If macOS still reports the app as damaged, clear its quarantine attribute in Terminal with `xattr -cr /Applications/Applio.app`.
   </TabItem>
   <TabItem label="Linux">
-    Choose an available Linux package. Allow an AppImage to run as an executable before launching it; install a Debian package with your distribution's package manager.
+    Choose an available Linux package. Allow an AppImage to run as an executable before launching it (Applio Desktop automatically isolates bundled AppImage library paths before launching Python); install a Debian package with your distribution's package manager.
   </TabItem>
 </Tabs>
 
@@ -67,7 +67,7 @@ If setup is still running, leave it open rather than starting repeated conversio
 
 | Component | What to check |
 | --- | --- |
-| GPU | Setup's detected hardware and engine status. NVIDIA CUDA, supported AMD configurations, and Apple MPS have different requirements. |
+| GPU | Setup's detected hardware and engine status. NVIDIA CUDA, AMD ROCm/ZLUDA (verified automatically during Desktop setup, with HSVC ROCm compatibility mode enabled on AMD GPUs), and Apple MPS each have different requirements. |
 | Memory | Try a short file first. Training and realtime need different amounts of memory and compute. |
 | Disk | Space for the environment, models, datasets, checkpoints, and outputs. |
 | FFmpeg | Setup status, especially if loading or exporting audio fails. On Linux and macOS, install FFmpeg on your `PATH`; the Windows package includes it. |
@@ -93,15 +93,15 @@ Applio with Gradio runs locally and opens its interface in your browser. On Wind
 
     **From source**
 
-    If you prefer a source checkout, clone or download the repository, run `run-install.bat`, then run `run-applio.bat`.
+    If you prefer a source checkout, clone or download the repository and run `run-applio.bat`. On first launch, it detects that no local environment exists, runs `assets\scripts\install.bat` automatically, and starts Applio. On later launches, `run-applio.bat` opens a menu for **Run Applio**, **Reinstall**, **Tensorboard**, and **Update** (you can also pass `run`, `install`, `tensorboard`, or `update` directly).
 
     On Windows, keep the folder on the system drive outside OneDrive, with no spaces or non-ASCII characters in the path: Gradio's startup check rejects those locations before the interface loads.
   </TabItem>
   <TabItem label="Linux / macOS">
 
-<Command shell="bash" command={"git clone https://github.com/IAHispano/Applio.git\ncd Applio\nbash run-install.sh\nbash run-applio.sh"} />
+<Command shell="bash" command={"git clone https://github.com/IAHispano/Applio.git\ncd Applio\nbash run-applio.sh"} />
 
-    Current scripts target Python 3.12. Follow the requirements shipped with your chosen release.
+    `run-applio.sh` automatically installs the local `.venv` via `assets/scripts/install.sh` on first launch and then starts Applio. Subsequent launches open an interactive menu (or pass `./run-applio.sh run`, `install`, `tensorboard`, or flags such as `./run-applio.sh --share`). Current scripts target Python 3.12; follow the requirements shipped with your chosen release.
   </TabItem>
 </Tabs>
 
@@ -135,8 +135,8 @@ If the engine submodule is missing, run `pnpm backend:init`. Complete setup in t
 
 ## Update or uninstall
 
-**Desktop:** use the update controls in **Settings** or install an official newer build. Finish or stop active work before restarting. Updating the interface and repairing engine dependencies are separate operations.
+**Desktop:** use **Settings → Updates** (which also offers opt-in **Experimental updates** channels to test `exp/*` builds or return to stable) or install an official newer build. Finish or stop active work before restarting. Updating the interface and repairing engine dependencies are separate operations.
 
-**Gradio:** back up data before replacing a release. In a source checkout, preserve local changes and read release instructions before updating code and dependencies.
+**Gradio:** back up data before replacing a release. Compiled Windows builds include `run-updater.bat` (also reachable as option 4 in `run-applio.bat`) to apply official update packages. In a source checkout, preserve local changes and read release instructions before updating code and dependencies.
 
 Save outputs and back up models, datasets, training checkpoints, custom assets, and preferences. See [storage and migration](/guides/moving-to-desktop/) for locations. Uninstalling the program and deleting its user data are separate decisions.

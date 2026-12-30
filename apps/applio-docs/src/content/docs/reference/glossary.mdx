@@ -10,17 +10,19 @@ sidebar:
 | Term | Meaning |
 | --- | --- |
 | **RVC** | Retrieval-based voice conversion: synthesis from input content/pitch features with optional retrieved training features |
-| **HSVC** | Harmonic-Spectral Voice Conversion: Applio's causal 48 kHz iSTFT architecture with `spin-v2`, `-240 dBFS` silence gating, Auto-SR, One-Shot cloning, and native TTS |
+| **HSVC** | Harmonic-Spectral Voice Conversion (research preview): Applio's causal 48 kHz iSTFT architecture with `spin-v2`, `-240 dBFS` silence gating, Auto-SR, native embedded indexes, One-Shot cloning, and offline TTS |
 | **HSTTS** | Multilingual 9-language flow-matching TTS frontend that drives frozen HSVC V5 voice checkpoints directly at 48 kHz |
 | **Auto-SR** | HSVC's modulation-gated bandwidth detector that measures active vocal bandwidth and adapts training natively across 16–48 kHz |
 | **One-Shot VC / TTS** | Zero-shot voice cloning or within-singer vocal-color steering from a 3–10 s reference clip via HSVC's 5.1 MiB Reference Encoder |
+| **Embedded index** | Compact (~3 MB INT8) pure-tensor retrieval table packed directly inside fine-tuned HSVC V5 `.pth` checkpoints, removing the need for a separate `.index` file |
 | **Inference** | Using a trained model to convert audio |
 | **Embedder** | Network that extracts content features; match it between training and inference |
 | **ContentVec / HuBERT / Spin** | Model families used for feature extraction |
 | **F0** | Fundamental frequency, representing voiced pitch |
-| **RMVPE / FCPE / CREPE / Swift** | Pitch predictors available in supported workflows; choices vary by interface/release |
+| **HSPE / HSPE-Fast** | Harmonic-Spectral Pitch Estimation (100 Hz ONNX v2.0.0); default pitch predictors in Applio 3.8.0 and Desktop v1.2.0 (`hspe` for offline/training, causal 40 ms `hspe-fast` for realtime) |
+| **RMVPE / FCPE / CREPE / Swift** | Additional pitch predictors available across supported workflows; choices vary by interface/release |
 | **Speaker ID** | Selects a speaker within a multispeaker model |
-| **Index** | FAISS retrieval data built from training features |
+| **Index** | Retrieval data built from training features: an external FAISS `.index` file for RVC, or a native embedded index inside fine-tuned HSVC `.pth` files |
 | **Search Feature Ratio** | Blend coefficient for retrieved and source features, not the neighbor count |
 | **KMeans** | Clustering used to reduce feature vectors before FAISS index construction |
 | **Timbre** | Voice character distinct from pitch and loudness |
@@ -82,5 +84,6 @@ sidebar:
 | **Job** | Tracked operation with status, logs, and possible outputs |
 | **Bridge Mode** | Approved browser access to a running Desktop session through a tunnel |
 | **Install / Repair** | Desktop setup workflow for its engine environment |
+| **Experimental channel** | Opt-in Desktop update channel (`exp/*`) under **Settings → Updates** for testing preview builds alongside stable releases |
 
 See [architecture](/reference/architecture/) for the processing pipeline and [Desktop](/getting-started/desktop/) for navigation and jobs.

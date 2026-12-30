@@ -12,11 +12,11 @@ An **inference model** is a trained voice you use for conversion. It is differen
 
 | File | Purpose |
 | --- | --- |
-| Exported `.pth` | Speaker-model weights and metadata for inference |
-| Matching `.index` | Retrieved training features that can influence the converted timbre |
+| Exported `.pth` | Speaker-model weights and metadata for inference (fine-tuned HSVC V5 exports also embed their compact ~3 MB INT8 feature index directly inside the `.pth`) |
+| Matching `.index` | Optional external FAISS retrieval features for RVC models (not needed for fine-tuned HSVC V5 checkpoints, though an external `.index` can still override the embedded one) |
 | `G_*.pth` / `D_*.pth` training checkpoints | Training state; not interchangeable with an inference export |
 
-An index is optional. It may be large: its size depends on the training features. Use the index supplied for that model rather than one from an unrelated voice.
+An external `.index` file is optional. For RVC models, it can be large depending on the training features, and you should only pair the index built for that exact voice. Fine-tuned HSVC V5 checkpoints are self-contained single `.pth` files.
 
 ## Before you start
 
@@ -132,7 +132,7 @@ A library entry confirms that Applio found the file. A completed test conversion
   'I will test a short recording before a long file or batch.',
 ]} />
 
-Use **Inspect Model** in Desktop to read available metadata, including sampling rate, pitch guidance, vocoder, and embedder. Match the training embedder during conversion. For a multispeaker model, choose the intended speaker ID.
+Use **Inspect** in Desktop's **Voices** (Models) library, or run `python core.py model-information`, to read stored metadata including architecture, sampling rate, pitch guidance, vocoder, embedder, and embedded index details (centroid count and size on fine-tuned HSVC checkpoints). Match the training embedder during conversion. For a multispeaker model, choose the intended speaker ID.
 
 Standard RVC and Applio-specific architectures have different compatibility. A `.pth` extension does not guarantee a model works in every RVC client. Desktop also exposes ONNX options; an arbitrary ONNX network is not a drop-in voice model. Start with a compatible inference `.pth` and follow the model author's format instructions.
 

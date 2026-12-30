@@ -6,12 +6,12 @@ description: "Convert audio, change your voice live, and train voice models with
 import { Card, CardGrid, Steps, Tabs, TabItem, Screenshot, Comparison, Workflow } from '../../components/content/index';
 import { desktop, gradio } from '../../../../../shared/screenshots';
 
-Applio converts a recording into another voice while retaining the words and performance. It supports both classic **RVC** (default) and **HSVC V5** (48 kHz causal VC, One-Shot cloning, and offline 9-language TTS) so you can convert files, change your microphone voice live, generate speech from text, and train models from voice recordings.
+Applio converts a recording into another voice while keeping the original words and performance. It includes classic **RVC** (default) alongside **HSVC V5** in research preview (48 kHz causal voice conversion, One-Shot cloning, and offline 9-language TTS), so you can convert files, change your microphone voice live, generate speech from text, and train custom models.
 
 ## Choose your interface
 
 <Comparison title="Choose how you use Applio" options={[
-  { name: 'Applio Desktop', description: 'A dedicated app for local voice work.', points: ['Windows, macOS, and Linux builds', 'Grouped workspaces, job history, and native controls', 'First-run engine setup with Install / Repair'], href: '/getting-started/desktop/', action: 'Explore Desktop' },
+  { name: 'Applio Desktop', description: 'A dedicated app for local voice work.', points: ['Windows, macOS, and Linux builds', 'Top-bar or sidebar navigation, job history, and native controls', 'First-run engine setup with Install / Repair and optional preview channels'], href: '/getting-started/desktop/', action: 'Explore Desktop' },
   { name: 'Applio with Gradio', description: 'A browser interface for the Python application.', points: ['Local browser sessions and cloud notebooks', 'Sidebar navigation in current builds; tabs in older releases', 'Windows compiled package or installation from source'], href: '/getting-started/installation/#python-application-with-gradio', action: 'Install Gradio' },
 ]} />
 
@@ -42,9 +42,9 @@ Select your interface to see where the controls live. Expand any screenshot for 
 <Steps>
 
 1. [Install Applio](/getting-started/installation/) and finish engine setup.
-2. [Add a voice model](/getting-started/installing-inference-models/): an exported `.pth` and its matching `.index`, if supplied.
-3. Open **Convert Audio** in Desktop or Gradio (called **Inference** in older releases). Upload a short voice recording.
-4. Select the model, match its embedder, and convert. Listen before adjusting settings.
+2. [Add a voice model](/getting-started/installing-inference-models/): an exported `.pth` and its matching `.index` for RVC (fine-tuned HSVC checkpoints pack their retrieval index inside the `.pth` file).
+3. Open **Convert Audio** in Desktop or Gradio (called **Inference** in older releases) and upload a short voice recording.
+4. Select the model, verify its embedder, and convert. Listen before adjusting settings.
 
 </Steps>
 

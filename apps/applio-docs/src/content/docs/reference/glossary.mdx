@@ -19,8 +19,8 @@ sidebar:
 | **Embedder** | Network that extracts content features; match it between training and inference |
 | **ContentVec / HuBERT / Spin** | Model families used for feature extraction |
 | **F0** | Fundamental frequency, representing voiced pitch |
-| **HSPE / HSPE-Fast** | Harmonic-Spectral Pitch Estimation (100 Hz ONNX v2.0.0); default pitch predictors in Applio 3.8.0 and Desktop v1.2.0 (`hspe` for offline/training, causal 40 ms `hspe-fast` for realtime) |
-| **RMVPE / FCPE / CREPE / Swift** | Additional pitch predictors available across supported workflows; choices vary by interface/release |
+| **HSPE / HSPE-Fast** | Harmonic-Spectral Pitch Estimation (100 Hz ONNX v2.0.0); hidden in the UI for Applio 3.8.1 / Desktop v1.2.1 while the engine retains CLI support |
+| **RMVPE / Swift / FCPE / CREPE** | Pitch predictors available across supported workflows (`rmvpe` default for offline conversion and training, `swift` default for realtime) |
 | **Speaker ID** | Selects a speaker within a multispeaker model |
 | **Index** | Retrieval data built from training features: an external FAISS `.index` file for RVC, or a native embedded index inside fine-tuned HSVC `.pth` files |
 | **Search Feature Ratio** | Blend coefficient for retrieved and source features, not the neighbor count |

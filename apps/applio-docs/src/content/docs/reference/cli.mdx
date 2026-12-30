@@ -56,7 +56,7 @@ The standalone CLI requires `--index-path`; supply an empty string if you delibe
 | `--index-rate` | Retrieval blend, from 0 to 1 |
 | `--volume-envelope` | Original/converted loudness blend, from 0 to 1 |
 | `--protect` | Unvoiced protection, from 0 to 0.5; 0.5 disables it in the current file engine |
-| `--f0-method` | Pitch predictor: `hspe` (default in Desktop, Gradio, and App CLI), `hspe-fast`, `auto` (default in standalone `core.py` `infer`), `rmvpe`, `fcpe`, `crepe`, or `swift` |
+| `--f0-method` | Pitch predictor: `rmvpe` (default), `auto`, `hspe`, `hspe-fast`, `fcpe`, `crepe`, or `swift` |
 | `--embedder-model` | Match the training embedder (`spin-v2` is matched automatically for HSVC V5 checkpoints) |
 | `--embedder-model-custom` | Local custom embedder directory when using `custom` |
 | `--sid` | Speaker ID |
@@ -75,9 +75,9 @@ The standalone CLI requires `--index-path`; supply an empty string if you delibe
 
 Use `hspe`, `hspe-fast`, `auto`, `rmvpe`, `fcpe`, `crepe`, or `swift` in CLI commands; standalone CLI help still lists legacy `hybrid[...]` strings that the current engine does not implement. Switch flags such as `--f0-autotune`, `--proposed-pitch`, and `--formant-shifting` take no value; do not append `True`. Paired switches such as `--pretrained/--no-pretrained` and `--hsvc-clarity/--no-hsvc-clarity` select one behavior.
 
-<Command shell="bash" command={"python core.py infer --input-path \"input.wav\" --output-path \"converted.wav\" --pth-path \"logs/MyVoice/MyVoice.pth\" --index-path \"logs/MyVoice/MyVoice.index\" --pitch 3 --f0-method hspe --index-rate 0.5 --cleanup-mode light --cleanup-strength 12"} />
+<Command shell="bash" command={"python core.py infer --input-path \"input.wav\" --output-path \"converted.wav\" --pth-path \"logs/MyVoice/MyVoice.pth\" --index-path \"logs/MyVoice/MyVoice.index\" --pitch 3 --f0-method rmvpe --index-rate 0.5 --cleanup-mode light --cleanup-strength 12"} />
 
-Default values can differ between the standalone CLI, App adapter, and interfaces. For example, `--index-rate` defaults to 0.3 in standalone `core.py` but 0.75 in the App adapter and file-conversion interfaces, while `--f0-method` defaults to `auto` in standalone `core.py infer` and `hspe` in Desktop, Gradio, and the App CLI. Set important parameters explicitly when comparing results.
+Default values can differ between the standalone CLI, App adapter, and interfaces. For example, `--index-rate` defaults to 0.3 in standalone `core.py` but 0.75 in the App adapter and file-conversion interfaces. Set important parameters explicitly when comparing results.
 
 ### Formants and cleanup
 
@@ -101,9 +101,9 @@ Edge TTS needs internet access. Use `tts --help` for the accepted voice identifi
 
 Choose compatible architecture, sample rate, embedder, and pretrainings before starting. This is a 40 kHz example; replace paths and settings for your experiment.
 
-<Command shell="bash" command={"python core.py preprocess --model-name MyVoice --dataset-path \"assets/datasets/MyVoice\" --sample-rate 40000 --cpu-cores 4\npython core.py extract --model-name MyVoice --sample-rate 40000 --cpu-cores 4 --gpu 0 --f0-method hspe --embedder-model contentvec\npython core.py train --model-name MyVoice --sample-rate 40000 --gpu 0 --batch-size 4 --save-every-epoch 10 --total-epoch 200\npython core.py index --model-name MyVoice --index-algorithm Auto"} />
+<Command shell="bash" command={"python core.py preprocess --model-name MyVoice --dataset-path \"assets/datasets/MyVoice\" --sample-rate 40000 --cpu-cores 4\npython core.py extract --model-name MyVoice --sample-rate 40000 --cpu-cores 4 --gpu 0 --f0-method rmvpe --embedder-model contentvec\npython core.py train --model-name MyVoice --sample-rate 40000 --gpu 0 --batch-size 4 --save-every-epoch 10 --total-epoch 200\npython core.py index --model-name MyVoice --index-algorithm Auto"} />
 
-Pitch and embedder settings belong to **extract** (where `--f0-method` defaults to `hspe`), not to the **train** command. Both `preprocess` and `extract` accept `auto`, `32000`, `40000`, `44100`, or `48000`; `train` accepts `32000`, `40000`, or `48000` for RVC, and `16000`–`48000` or `auto` for HSVC. Keep the rate consistent across all stages and pretrainings.
+Pitch and embedder settings belong to **extract** (where `--f0-method` defaults to `rmvpe`), not to the **train** command. Both `preprocess` and `extract` accept `auto`, `32000`, `40000`, `44100`, or `48000`; `train` accepts `32000`, `40000`, or `48000` for RVC, and `16000`–`48000` or `auto` for HSVC. Keep the rate consistent across all stages and pretrainings.
 
 Training options include `--vocoder`, `--pretrained` or `--no-pretrained`, custom G/D paths with `--custom-pretrained`, `--checkpointing`, and `--cache-data-in-gpu`. On `preprocess`, `--cut-preprocess`, `--chunk-len`, `--overlap-len`, and `--normalization-mode` control splitting and levels; `--process-effects` enables the high-pass noise filter (its CLI help text says "Disable filters", which is misleading). For RVC, `python core.py train` runs FAISS index generation afterwards (skipping if an index already exists); for HSVC, external FAISS indexing is skipped because fine-tuned checkpoints embed their retrieval index directly inside the `.pth` file.
 
@@ -113,9 +113,9 @@ Training options include `--vocoder`, `--pretrained` or `--no-pretrained`, custo
 
 ### HSVC V5 CLI shortcuts (Research Preview)
 
-By default, `train` uses `--architecture RVC` and `tts` uses `--tts-mode edge-rvc`. HSVC V5 adds `--architecture HSVC`, single-pass dataset preparation (`hsvc-prepare`, defaulting to `--f0-method hspe`, `--embedder-model spin-v2`, `--normalization-mode active_rms`, and `--filter-bad-slices`), `Auto-SR`, native embedded indexes inside fine-tuned `.pth` exports, One-Shot VC (`--hsvc-ref-audio`), and offline Native TTS (`--tts-mode hsvc-native` or `edge-hsvc`):
+By default, `train` uses `--architecture RVC` and `tts` uses `--tts-mode edge-rvc`. HSVC V5 adds `--architecture HSVC`, single-pass dataset preparation (`hsvc-prepare`, defaulting to `--f0-method rmvpe`, `--embedder-model spin-v2`, `--normalization-mode active_rms`, and `--filter-bad-slices`), `Auto-SR`, native embedded indexes inside fine-tuned `.pth` exports, One-Shot VC (`--hsvc-ref-audio`), and offline Native TTS (`--tts-mode hsvc-native` or `edge-hsvc`):
 
-<Command shell="bash" command={"# Single-pass preparation with Auto-SR, spin-v2, and HSPE v2.0.0\npython core.py hsvc-prepare --model-name MyVoice --dataset-path \"assets/datasets/MyVoice\" --sample-rate auto --embedder-model spin-v2 --f0-method hspe\n\n# Fine-tune HSVC V5 (universal 48 kHz base adapts to Auto-SR; embeds index in .pth)\npython core.py train --architecture HSVC --model-name MyVoice --sample-rate auto --gpu 0 --batch-size 4 --save-every-epoch 20 --total-epoch 100\n\n# Trained HSVC conversion (uses embedded index), One-Shot VC, and Native HSVC TTS\npython core.py infer --input-path \"in.wav\" --output-path \"out.wav\" --pth-path \"logs/MyVoice/MyVoice.pth\" --index-path \"\" --f0-method hspe --index-rate 0.3\npython core.py infer --input-path \"in.wav\" --output-path \"oneshot.wav\" --pth-path \"\" --index-path \"\" --f0-method hspe --hsvc-ref-audio \"ref_6s.wav\"\npython core.py tts --tts-mode hsvc-native --hstts-voice-source custom --hstts-language en --hstts-steps 16 --pth-path \"logs/MyVoice/MyVoice.pth\" --tts-text \"Hello from HSVC V5.\" --output-tts-path \"tts.wav\""} />
+<Command shell="bash" command={"# Single-pass preparation with Auto-SR, spin-v2, and RMVPE (or --f0-method hspe)\npython core.py hsvc-prepare --model-name MyVoice --dataset-path \"assets/datasets/MyVoice\" --sample-rate auto --embedder-model spin-v2 --f0-method rmvpe\n\n# Fine-tune HSVC V5 (universal 48 kHz base adapts to Auto-SR; embeds index in .pth)\npython core.py train --architecture HSVC --model-name MyVoice --sample-rate auto --gpu 0 --batch-size 4 --save-every-epoch 20 --total-epoch 100\n\n# Trained HSVC conversion (uses embedded index), One-Shot VC, and Native HSVC TTS\npython core.py infer --input-path \"in.wav\" --output-path \"out.wav\" --pth-path \"logs/MyVoice/MyVoice.pth\" --index-path \"\" --f0-method rmvpe --index-rate 0.3\npython core.py infer --input-path \"in.wav\" --output-path \"oneshot.wav\" --pth-path \"\" --index-path \"\" --f0-method rmvpe --hsvc-ref-audio \"ref_6s.wav\"\npython core.py tts --tts-mode hsvc-native --hstts-voice-source custom --hstts-language en --hstts-steps 16 --pth-path \"logs/MyVoice/MyVoice.pth\" --tts-text \"Hello from HSVC V5.\" --output-tts-path \"tts.wav\""} />
 
 When running standalone `hsvc` (`pip install "hsvc[ui]"`), `hsvc ui --open` launches HSVC's minimal 4-tab Gradio interface, `hsvc embed-index` packs a compact index into an older HSVC `.pth` file, and `HSVC_PRECISION=fp32` (or `--precision`) controls training precision. See the [HSVC V5 guide](/getting-started/hsvc/) for details.
 

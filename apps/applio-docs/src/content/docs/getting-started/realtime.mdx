@@ -110,7 +110,7 @@ If Applio monitoring sounds correct but the destination recording does not, trou
 | **Enable VAD / Silence Threshold (dB)** | Controls voice activity handling. A threshold that is too high can cut off quiet speech. |
 | **Input Gain (%)** | Changes the level reaching conversion. Reduce it if the input clips. |
 | **Output Gain / Monitor volume (%)** | Changes playback level; check the destination recording as well as local monitoring. |
-| **Pitch extraction algorithm** | Defaults to **`hspe-fast`** (causal 40 ms lookahead 100 Hz ONNX) for low-latency live conversion; also supports `hspe`, `rmvpe`, `fcpe`, `swift`, and `crepe`. |
+| **Pitch extraction algorithm** | Defaults to **`swift`** for fast low-latency live conversion; also supports `rmvpe`, `fcpe`, and `crepe`. |
 | **Formant Shifting** | Adds about 64 ms of audio delay while active; timbre 1 is neutral. |
 
 Realtime starts with index ratio **0** instead of file conversion's **0.75**; check it if a model sounds different live (fine-tuned HSVC checkpoints use their embedded index automatically when the ratio is above 0).

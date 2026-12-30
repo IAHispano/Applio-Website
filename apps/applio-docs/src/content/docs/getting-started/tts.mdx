@@ -38,7 +38,7 @@ If you have not used the model yet, [test it with a recording](/getting-started/
 
 1. Open **Text to Speech**. Keep **Speech Engine** on **Edge TTS + RVC** (default) for classic RVC voices, or switch to **Edge TTS + HSVC** or **Native HSVC** for HSVC workflows. Choose **Write text** for a first test and enter one or two sentences. Use **Upload file** when you are ready to supply a `.txt` script.
 2. Choose a voice under **TTS Voices** that matches the language of the text. Start with a neutral speed and leave **Audio cleanup** off.
-3. Select the inference voice model, its matching index if available (fine-tuned HSVC checkpoints pack their index inside the `.pth` automatically), and its training embedder. Pitch extraction defaults to **`hspe`**. Check any saved model settings before starting.
+3. Select the inference voice model, its matching index if available (fine-tuned HSVC checkpoints pack their index inside the `.pth` automatically), and its training embedder. Pitch extraction defaults to **`rmvpe`**. Check any saved model settings before starting.
 4. Select **Convert Speech** once. Follow the job while speech synthesis and voice conversion run.
 5. When the result appears, play the returned audio and download the version you want to keep.
 

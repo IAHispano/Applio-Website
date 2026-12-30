@@ -39,7 +39,7 @@ For models with pitch guidance, a predictor extracts F0. The engine scales that 
 
 Positive values raise pitch; negative values lower it. Autotune modifies the extracted pitch before synthesis. Proposed pitch can add a calculated offset toward a configured target.
 
-Available predictors vary by interface and release. Current Desktop v1.2.0 and Gradio 3.8.0 workflows default to **HSPE** (`hspe`, 100 Hz ONNX) for offline conversion and training and **HSPE-Fast** (`hspe-fast`, causal 40 ms lookahead) for realtime, alongside `auto` (RMVPE + SwiftF0 high-register safety), `rmvpe`, `fcpe`, `crepe`, and `swift`.
+Available predictors vary by interface and release. Current Desktop and Gradio workflows default to **RMVPE** (`rmvpe`) for offline conversion and training and **Swift** (`swift`) for realtime, alongside `auto` (RMVPE + SwiftF0 high-register safety), `fcpe`, and `crepe`.
 
 ### Retrieval
 

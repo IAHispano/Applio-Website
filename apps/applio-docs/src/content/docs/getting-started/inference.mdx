@@ -102,7 +102,7 @@ For CLI automation, see [batch inference](/reference/cli/#batch-conversion). For
 | **Search Feature Ratio** | Blends retrieved index features with input features. 0 disables their influence; larger values increase it. For RVC, this reads the selected `.index` file; for fine-tuned HSVC V5 models, it uses the built-in embedded index inside the `.pth` automatically unless you pick an external `.index` to override it. |
 | **Volume Envelope** | Blends loudness behavior: 0 follows the original envelope more closely; 1 retains the converted envelope. |
 | **Protect Voiceless Consonants** | Reduces conversion influence on unvoiced sections when pitch guidance is active. In the current engine, values below 0.5 enable protection; 0.5 disables it. Lower values provide stronger protection. |
-| **Pitch extraction algorithm** | Estimates F0. Desktop v1.2.0 and Gradio 3.8.0 default to **`hspe`** (Harmonic-Spectral Pitch Estimation, 100 Hz ONNX) and also expose **`hspe-fast`** (causal 40 ms low-latency), `auto` (RMVPE with SwiftF0 high-register safety), `rmvpe`, `fcpe`, `crepe`, and `swift`. |
+| **Pitch extraction algorithm** | Estimates F0. Desktop and Gradio default to **`rmvpe`** and also expose `auto` (RMVPE with SwiftF0 high-register safety), `fcpe`, `crepe`, and `swift`. |
 | **Embedder Model** | Extracts content features. Use the same embedder used in training (Applio auto-matches the embedder recorded in HSVC checkpoints). |
 
 Adjust one setting at a time and compare the same short clip. A higher retrieval ratio is not automatically better.
